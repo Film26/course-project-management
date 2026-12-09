@@ -20,6 +20,7 @@
 | 0.7 | 2026-11-26 | 67070507202 | BR-03 row: Lab 7 change (withdraw), AC-02-15 … 02-18 and TEST-02-21 … 02-24 planned *(first written as 0.8 by mistake; there was no 0.7 — corrected in the PR #77 review)* |
 | 0.8 | 2026-11-27 | 67070507202 | PR #77 review by 67070507216: FR-05, FR-06, FR-08, BR-05 rows and the F-02 AC table (§3.1) list AC-02-15 … AC-02-19 and TEST-02-21 … 02-25 (Lab 7, planned) |
 | 0.9 | 2026-11-27 | 67070507202 | Lab 7 rows: RED → GREEN in PR #77, tests pass locally; release pending |
+| 1.0 | 2026-12-09 | 67070507202 | Final Delivery: new §0 final verification matrix (every FR/BR/NFR → AC or target → executed tests or measurement → result and version), generated per test ID from the Vitest and Playwright JSON reports (`docs/final/evidence/test-id-results-*.md`); NFR-07, NFR-10, NFR-11 measured; §1–§4 kept as the sprint history. Drafted with Claude Code; review by 67070507216 in the final docs PR |
 
 ### How to read this document
 - Every baseline requirement in `docs/srs.md` appears exactly once in §1–§3.
@@ -30,6 +31,76 @@
 Sprint 2/3 test files in `server/tests/`: `team.*` (T-U / T-API, F-03), `milestone.*` (M-U / M-API, F-04), `submission.*` (S-U / S-API, F-05), `grade.*` (G-U / G-API, F-06), `audit.*` (L-U / L-API, F-09); E2E in `e2e/`.
 
 Test files: `server/tests/auth.unit.test.js` (A-U), `server/tests/auth.api.test.js` (A-API), `server/tests/proposal.unit.test.js` (P-U), `server/tests/proposal.api.test.js` (P-API), `server/tests/health.test.js` (H), `e2e/auth.spec.js` (A-E2E), `e2e/proposal.spec.js` (P-E2E).
+
+## 0. Final verification matrix (v1.0 — Final Delivery)
+
+**This section is the final status. §1–§4 below keep the sprint-by-sprint history and their status columns are as of v0.9.**
+
+Result words: **PASS** = every listed test ran and passed (or the measurement met its target) · **FAIL** · **SKIPPED** · **INCOMPLETE** = part of the verification has not been done (the row says which part). *Candidate* = `1d19c6b` (F-07 + F-08 on top of `main` `f0599f6`), 9 Dec 2026: server 282 passed / 0 failed / 0 skipped, E2E 13 / 0 / 0; per-ID results in `docs/final/evidence/test-id-results-1d19c6b.md` (133 contract test IDs PASS, 0 FAIL; TEST-08-06 is the NFR-10 script). *Final* = the tagged release, filled after the run on that commit.
+
+### 0.1 Functional requirements
+
+| Req | Feature / sprint | AC | Executed tests (file prefix) | Candidate `1d19c6b` | Final ⟦v3.0-final⟧ |
+|---|---|---|---|---|---|
+| FR-01 | F-01 / S1 | AC-01-01 … 01-03, 01-10 | TEST-01-04 … 01-06 (auth.api), TEST-01-13 (e2e/auth) | PASS | ⟦⟧ |
+| FR-02 | F-01 / S1 | AC-01-06, 01-10 | TEST-01-10, TEST-01-13 | PASS | ⟦⟧ |
+| FR-03 | F-01 / S1 | AC-01-04, 01-11 | TEST-01-07, TEST-01-14 | PASS | ⟦⟧ |
+| FR-04 | F-01 / S1 | AC-01-08, 01-10 | TEST-01-12, TEST-01-13 | PASS | ⟦⟧ |
+| FR-05 | F-02 / S1, Lab 7 | AC-02-01, 02-03, 02-04, 02-14, 02-15, 02-18 | TEST-02-04, 02-05, 02-09, 02-10, 02-20, 02-21, 02-24 | PASS | ⟦⟧ |
+| FR-06 | F-02 / S1 (+ BR-07 in S2) | AC-02-05, 02-14, 02-15, 02-18; AC-03-09 | TEST-02-02, 02-11, 02-20, 02-21, 02-22, 02-24; TEST-03-13 | PASS | ⟦⟧ |
+| FR-07 | F-02 / S1 | AC-02-13, 02-14 | TEST-02-19, 02-20 | PASS | ⟦⟧ |
+| FR-08 | F-02 / S1, Lab 7 | AC-02-08, 02-09, 02-14, 02-19 | TEST-02-14, 02-15, 02-15b (#36), 02-20, 02-25 | PASS | ⟦⟧ |
+| FR-09 | F-02 / S1 | AC-02-13, 02-14 | TEST-02-19, 02-20 | PASS | ⟦⟧ |
+| FR-10 | F-03 / S2 | AC-03-01, 03-02, 03-12, 03-13 | TEST-03-01, 03-02, 03-05, 03-06, 03-16, 03-17 (e2e/teams) | PASS | ⟦⟧ |
+| FR-11 | F-03 / S2 | AC-03-03, 03-06 | TEST-03-01, 03-07, 03-10 | PASS | ⟦⟧ |
+| FR-12 | F-03 / S2 | AC-03-07 | TEST-03-11, 03-17 | PASS | ⟦⟧ |
+| FR-13 | F-04 / S2 | AC-04-01, 04-02, 04-04, 04-05, 04-09 | TEST-04-01, 04-03, 04-04, 04-07, 04-08, 04-12, 04-14, 04-14b | PASS | ⟦⟧ |
+| FR-14 | F-04, F-05 / S2 | AC-04-06, AC-05-07 | TEST-04-09, 04-09b, 05-04, 05-11 | PASS | ⟦⟧ |
+| FR-15 | F-05 / S2 | AC-05-01, 05-02, 05-11 | TEST-05-01, 05-05, 05-06, 05-15 (e2e/submissions) | PASS | ⟦⟧ |
+| FR-16 | F-05 / S2 | AC-05-04, 05-07 | TEST-05-02, 05-04, 05-08, 05-11 | PASS | ⟦⟧ |
+| FR-17 | F-06 / S2 | AC-06-01, 06-03, 06-04 | TEST-06-02, 06-04, 06-06, 06-07, 06-07b | PASS | ⟦⟧ |
+| FR-18 | F-06 / S2 | AC-06-05, 06-07 | TEST-06-03, 06-08, 06-10, 06-12 (e2e/grades) | PASS | ⟦⟧ |
+| FR-19 | F-07 / S3 | AC-07-01, 07-02, 07-09 | TEST-07-01, 07-03, 07-04, 07-10 (e2e/peer) | PASS | ⟦⟧ |
+| FR-20 | F-07 / S3 | AC-07-07 | TEST-07-02, 07-08, 07-10 | PASS | ⟦⟧ |
+| FR-21 | F-08 / S3 | AC-08-01 … 08-04, 08-07 | TEST-08-01 … 08-05, 08-07 (e2e/dashboard) | PASS | ⟦⟧ |
+| FR-22 | F-09 / S3 | AC-09-01 … 09-10 | TEST-09-01 … 09-12, 09-10b | PASS | ⟦⟧ |
+
+### 0.2 Business rules
+
+| Req | Feature / sprint | AC | Executed tests | Candidate `1d19c6b` | Final ⟦v3.0-final⟧ |
+|---|---|---|---|---|---|
+| BR-01 | F-02 / S1 | AC-02-02 | TEST-02-03, 02-06, 02-07, 02-08 (5 concurrent creates → 1 row) | PASS (enforced by row lock, not a DB constraint: debt TD-03) | ⟦⟧ |
+| BR-02 | F-02 / S1 | AC-02-05, 02-06 | TEST-02-02 (boundary), 02-11, 02-12 | PASS | ⟦⟧ |
+| BR-03 | F-02 / S1, changed in Lab 7 | AC-02-04, 02-07, 02-15 … 02-19 | TEST-02-01 (all pairs), 02-10, 02-13, 02-21 … 02-25 | PASS | ⟦⟧ |
+| BR-04 | F-02 / S1 | AC-02-09 | TEST-02-04 (500/501), 02-15, 02-15b | PASS | ⟦⟧ |
+| BR-05 | F-02 / S1 | AC-02-10, 02-11, 02-17 | TEST-02-16, 02-17, 02-20, 02-23 | PASS | ⟦⟧ |
+| BR-06 | F-03 / S2 | AC-03-04 | TEST-03-08 (incl. concurrency) | PASS | ⟦⟧ |
+| BR-07 | F-03 / S2 | AC-03-05, 03-09 | TEST-03-03, 03-09, 03-13 | PASS | ⟦⟧ |
+| BR-08 | F-03 / S2 | AC-03-08 | TEST-03-04, 03-12 | PASS | ⟦⟧ |
+| BR-09 | F-04 / S2 | AC-04-03 | TEST-04-02 (100/101), 04-05, 04-06, 04-13 | PASS | ⟦⟧ |
+| BR-10 | F-05 / S2 | AC-05-03 | TEST-05-07 | PASS | ⟦⟧ |
+| BR-11 | F-05 / S2 | AC-05-04 … 05-06 | TEST-05-02 (boundary), 05-03, 05-09, 05-10 | PASS | ⟦⟧ |
+| BR-12 | F-06 / S2 | AC-06-02, 06-05, 06-06, 06-10 | TEST-06-01, 06-03, 06-05, 06-08, 06-09, 06-13a … c | PASS | ⟦⟧ |
+| BR-13 | F-07 / S3 | AC-07-03 … 07-06 | TEST-07-05, 07-06 (incl. race), 07-07 | PASS | ⟦⟧ |
+
+### 0.3 Non-functional requirements (measured against their targets)
+
+| Req | Target | Verification | Candidate `1d19c6b` | Final ⟦v3.0-final⟧ |
+|---|---|---|---|---|
+| NFR-01 | bcrypt only; no password/hash in any response | TEST-01-02, 01-03, 01-04, 01-12 | PASS | ⟦⟧ |
+| NFR-02 | no session → 401, no data, on every protected endpoint | 401 API tests in every feature file (e.g. TEST-01-08, 02-18, 07-09, 08-05); deployed check: `docs/final/evidence/post-deploy-before-final-f0599f6.txt` 16 routes 401 on `f0599f6`; F-07/F-08 routes not deployed yet (404) | PASS (tests); deployed check for F-07/F-08 ⟦after release⟧ | ⟦18 / 18⟧ |
+| NFR-03 | role + ownership in the backend → 403, no data | 403 API tests in every feature (e.g. TEST-01-11, 02-16, 02-17, 03-14, 07-09, 08-05); UI 403 TEST-02-20 | PASS | ⟦⟧ |
+| NFR-04 | session expires after 8 h; logout revokes | TEST-01-01 (boundary), 01-09, 01-10 | PASS | ⟦⟧ |
+| NFR-05 | one error shape; 5xx without stack/SQL | error shapes in all API tests; forced 500 TEST-09-06 | PASS | ⟦⟧ |
+| NFR-06 | no partial data after a rejected request | DB state asserted after negative tests; rollback TEST-09-06 | PASS | ⟦⟧ |
+| NFR-07 | clean clone → `.env` → migrate → seed → test in ≤ 15 min following the README | 9 Nov person run 21 min 36 s (not met); 9 Dec scripted run of the same commands 64 s (`docs/final/evidence/nfr07-scripted-run.txt`) — measures commands, not a person reading | **INCOMPLETE**: person rerun after the README fix ⟦TO FILL⟧ | ⟦⟧ |
+| NFR-08 | config by env vars; no secrets in Git/client; one container | `deploy.test.js` (5), CI Docker build + container smoke test, Secret Manager (deployment.md) | PASS | ⟦⟧ |
+| NFR-09 | loading / empty / error states; field messages | validation and error messages asserted in E2E (TEST-01-13, 02-20, 07-10 "Choose a score from 1 to 5", …); loading/empty states implemented but not asserted by tests | **INCOMPLETE** (loading/empty not automated) | ⟦⟧ |
+| NFR-10 | roster, proposal list, dashboard p95 < 500 ms at 50 teams × 3 students on the reference deployment | TEST-08-06 script; local indicative run p95 45.7 / 44.0 / 43.6 ms, 200 requests, 0 errors (`F-08-perf-local.txt`); TEST-08-04 fixed 6 queries for 2 and 20 teams | PASS locally; **INCOMPLETE** on the reference deployment ⟦TO FILL⟧ | ⟦⟧ |
+| NFR-11 | ≥ 80 % line coverage of the rule modules; every AC has a test | 8 rule modules 100 % lines, 97.54 % branches (`docs/final/evidence/nfr11-coverage-1d19c6b.txt`); 133 contract test IDs executed and PASS | PASS | ⟦⟧ |
+
+### 0.4 Approved changes in the final scope
+C-01 … C-15 and D-08 (`docs/deliverable2/change-register.md` §3), the #36 fix (TEST-02-15b), the PR #59 review fixes (R-04 … R-07), and the Lab 7 change (Issue #74, F-02 v1.7, AC-02-15 … 02-19). No requirement was deleted. The planned Sprint 3 hardening (login rate limit, session cleanup, DB guard for BR-01) was not done and is recorded as technical debt in Final Part D §5.3.
 
 ## 1. Functional requirements
 

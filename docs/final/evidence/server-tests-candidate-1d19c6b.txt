@@ -1,0 +1,41 @@
+﻿ ✓ tests/team.api.test.js (16 tests) 3983ms
+   ✓ join team — POST /api/courses/:courseId/teams/join (FR-11, BR-06, BR-07) > TEST-03-08 a student already in a team cannot create or join another; concurrent joins store one membership (AC-03-04, BR-06)  388ms
+   ✓ BR-07 on approval — PR #59 review (F-03 v1.3, F-02 v1.5) > TEST-03-17b a join racing the deletion of an empty team gives 200 or 404, never 500 (PR #59 review point 3)  529ms
+ ✓ tests/grade.api.test.js (12 tests) 4090ms
+   ✓ grade — PUT /api/submissions/:id/grade (FR-17) > TEST-06-04 the course instructor grades the current version and can change it before release (AC-06-01)  411ms
+   ✓ student view — GET /api/courses/:courseId/my-grades (FR-18, BR-12) > TEST-06-08 members see released grades of their own team only (AC-06-05)  316ms
+   ✓ cross-feature rules (G6) > TEST-06-09 after release the team cannot submit again; maxScore cannot drop below a score (AC-06-06)  377ms
+   ✓ access control (NFR-02, NFR-03) > TEST-06-10 students cannot grade or release; other instructors are refused; no team → 409 (AC-06-07)  423ms
+   ✓ concurrency (G8, AC-06-10) > TEST-06-13c a grade racing a maxScore decrease never leaves a score above maxScore (G6, PR #59 review point 4)  373ms
+   ✓ concurrency (G8, AC-06-10) > TEST-06-13a a submit of v2 racing a grade of v1 never leaves a releasable grade on an old version  517ms
+   ✓ concurrency (G8, AC-06-10) > TEST-06-13b an edit racing a release never changes a released grade  540ms
+ ✓ tests/proposal.api.test.js (16 tests) 2948ms
+   ✓ create proposal — POST /api/teams/:teamId/proposals > TEST-02-08 concurrent creates for the same team store exactly one proposal (AC-02-02, NFR-06)  328ms
+   ✓ access control (BR-05, NFR-02, NFR-03) > TEST-02-16 a non-member student and an instructor cannot create, read, edit or submit a team proposal (AC-02-10)  335ms
+ ✓ tests/peer.api.test.js (11 tests) 2408ms
+   ✓ rate — POST /api/milestones/:id/peer-ratings (FR-19, BR-13) > TEST-07-03 a member rates a teammate; the rater comes from the session (AC-07-01)  421ms
+ ✓ tests/milestone.api.test.js (13 tests) 1977ms
+ ✓ tests/submission.api.test.js (10 tests) 2086ms
+   ✓ versions and lateness (FR-16, BR-11) > TEST-05-08 resubmitting before the due date adds a version and keeps the old ones; concurrent submissions get distinct versions (AC-05-04)  308ms
+   8  * committed together or not at all. A failure here rolls the whole transaction back.
+ConnectorError(ConnectorError { user_facing_error: None, kind: QueryError(PostgresError { code: "P0001", message: "test: audit insert fails", severity: "ERROR", detail: None, column: None, hint: None }), transient: false })
+ ✓ tests/audit.api.test.js (10 tests) 1611ms
+ ✓ tests/auth.api.test.js (10 tests) 1123ms
+ ✓ tests/proposal.withdraw.test.js (6 tests) 915ms
+ ✓ tests/dashboard.api.test.js (4 tests) 1162ms
+   ✓ dashboard — GET /api/courses/:courseId/dashboard (FR-21) > TEST-08-03 rows, cells and totals match the stored records (AC-08-01 … AC-08-04)  576ms
+ ✓ tests/health.test.js (3 tests) 252ms
+ ✓ tests/deploy.test.js (5 tests) 102ms
+ ✓ tests/proposal.unit.test.js (29 tests) 7ms
+ ✓ tests/auth.unit.test.js (6 tests) 8ms
+ ✓ tests/submission.unit.test.js (18 tests) 10ms
+ ✓ tests/peer.unit.test.js (16 tests) 5ms
+ ✓ tests/milestone.unit.test.js (33 tests) 8ms
+ ✓ tests/dashboard.unit.test.js (9 tests) 5ms
+ ✓ tests/audit.unit.test.js (16 tests) 5ms
+ ✓ tests/grade.unit.test.js (15 tests) 5ms
+ ✓ tests/team.unit.test.js (24 tests) 6ms
+ Test Files  21 passed (21)
+      Tests  282 passed (282)
+   Start at  11:08:44
+   Duration  40.23s (transform 357ms, setup 237ms, collect 5.52s, tests 22.71s, environment 4ms, prepare 2.56s)

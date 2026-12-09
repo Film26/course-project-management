@@ -1,0 +1,45 @@
+﻿node.exe : [WebServer] (node:27788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. 
+Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+[WebServer] For more information, see: https://pris.ly/prisma-config
+[WebServer] 
+[WebServer] Environment variables loaded from .env
+[WebServer] ┌─────────────────────────────────────────────────────────┐
+[WebServer] │  Update available 6.19.3 -> 8.0.0-rc.42                 │
+[WebServer] │                                                         │
+[WebServer] │  This is a major update - please follow the guide at    │
+[WebServer] │  https://pris.ly/d/major-version-upgrade                │
+[WebServer] │                                                         │
+[WebServer] │  Run the following to update                            │
+[WebServer] │    npm i --save-dev prisma@latest                       │
+[WebServer] │    npm i @prisma/client@latest                          │
+[WebServer] └─────────────────────────────────────────────────────────┘
+[WebServer] (node:27612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 13 tests using 1 worker
+
+(node:25508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 e2e\audit.spec.js:37:1 › TEST-09-12 instructor rejects and approves; the audit log shows both decisions, newest first (2.6s)
+  ok  2 e2e\auth.spec.js:16:1 › TEST-01-13 instructor: invalid login → login → roster → logout (1.2s)
+  ok  3 e2e\auth.spec.js:45:1 › TEST-01-13b student: no roster button, and the API itself forbids the roster (AC-01-07) (769ms)
+  ok  4 e2e\dashboard.spec.js:42:1 › TEST-08-07 instructor1 sees Team Alpha APPROVED with M1 "Submitted v2" and "85 / 100 ✓", Team Beta without a proposal (1.8s)
+  ok  5 e2e\grades.spec.js:48:1 › TEST-06-12 instructor grades Team Alpha M1, students see it only after release and only for their team (3.1s)
+  ok  6 e2e\milestones.spec.js:47:1 › TEST-04-12 instructor adds a milestone up to 100 %, is stopped at 101 %, edits it; student sees the list (2.0s)
+  ok  7 e2e\peer.spec.js:48:1 › TEST-07-10 student1 rates student2 (4) for M1 once; instructor1 sees the average 4.00 (1 rating) (1.5s)
+  ok  8 e2e\proposal.spec.js:41:1 › TEST-02-20 student submits → instructor rejects with reason → resubmit → instructor approves (4.0s)
+  ok  9 e2e\proposal.spec.js:99:1 › TEST-02-20b student of another team is forbidden by the API, not just the UI (AC-02-10, AC-02-11) (954ms)
+  ok 10 e2e\submissions.spec.js:43:1 › TEST-05-15 two members submit and resubmit M1; the instructor sees the current version per team (2.6s)
+  ok 11 e2e\teams.spec.js:36:1 › TEST-03-17 student5 creates a team, student6 joins with the code and leaves again (2.3s)
+  ok 12 e2e\withdraw.spec.js:49:1 › TEST-02-24 student withdraws a submitted proposal, edits it and submits again (AC-02-18) (2.1s)
+  ok 13 e2e\withdraw.spec.js:77:1 › TEST-02-25 instructor approves a proposal the team withdrew meanwhile → message, list refreshed (AC-02-19) (1.9s)
+
+  13 passed (39.9s)
