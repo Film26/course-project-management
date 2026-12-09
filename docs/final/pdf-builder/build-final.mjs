@@ -98,7 +98,7 @@ const sections = [
       '<h3>2. Access restriction — TEST-07-09</h3>' + excerpt('server/tests/peer.api.test.js', 'TEST-07-09') +
       '<p>Both tests are in the run of D1 (all passed, 0 skipped).</p>' +
       '<h2>D4 Post-deployment checks</h2>' + cfg.postDeploy.map((p) => pre(p, 60)).join('') +
-      '<h2>D3 UAT re-test sheet given to the UAT Team</h2>' + md(`${F}/uat-retest-sheet.md`) + md('docs/uat/findings-and-acceptance.md') },
+      '<h2>D3 Earlier independent UAT (Lab 6) — findings and acceptance record</h2>' + md('docs/uat/findings-and-acceptance.md') },
   { id: 'E', title: 'Part E — Demonstration video (10 pts)', items: 'title, YouTube link, assessed release, timestamp index', html: () => md(`${F}/part-e-video.md`) },
   { id: 'App. C1', title: 'Appendix C1 — Software Requirements Specification (final)', items: 'docs/srs.md', html: () => md('docs/srs.md') },
   { id: 'App. C2', title: 'Appendix C2 — Feature inventory and three-sprint plan', items: 'docs/features.md, docs/sprints/plan.md', html: () => md('docs/features.md') + md('docs/sprints/plan.md') },

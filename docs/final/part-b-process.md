@@ -86,7 +86,7 @@ Branches: `feature/F-0x-*`, `fix/<issue>-*`, `docs/*`, sprint branches `sprint-1
 | Lab 5 deployment | deploy scripts, GCP setup, deployment document | Dockerfile (#17), CI on PRs (#19), deploy pipeline (#28) |
 | Lab 6 UAT | defect #36 fix (#37), UAT package | review of #37, #34, #35 |
 | Sprint 2 / D2 | F-03, F-04, F-05, F-06 (plan v0.4 reallocation) | reviewer of #47 (contract only), #48, #50 (changes requested), #52, #53 (changes requested), #54, #58, #59 (code review of F-03/F-05/F-06, findings R-04 … R-07), #60 (changes requested) |
-| Sprint 3 / Lab 7 | F-09, Lab 7 change, F-07, F-08, final documents | reviewer of #75, #77, #78, #79; Lab 7 manual test; reviewer of #84, #85, #87, #88, #89, #90 (from the account Nontok9164, see B6) and of #86 (changes requested); ⟦TO FILL: final UAT coordination, demo video⟧ |
+| Sprint 3 / Lab 7 | F-09, Lab 7 change, F-07, F-08, final documents | reviewer of #75, #77, #78, #79; Lab 7 manual test; reviewer of #84, #85, #87, #88, #89, #90 (from the account Nontok9164, see B6) and of #86 (changes requested) ; demo video presenter P2 (row below) |
 | Demo video (Part E) | presenter P1: introduction, J1 team + proposal, rule rejections, closing | presenter P2: J2 milestone + grading, persisted result, access/failure case, J3 peer rating + dashboard + audit |
 
 Plan v0.3 and v0.4 (`docs/sprints/plan.md`) record why F-03, F-05, F-07 and F-09 moved to 67070507202 and that 67070507216 became the reviewer of all Sprint 2 and Sprint 3 feature PRs; both changes were approved by 67070507216 in the PR reviews.
