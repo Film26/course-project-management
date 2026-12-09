@@ -1,0 +1,21 @@
+{
+  "F01-1-invalid-login": "F-01 AC-01-02 · Role: INSTRUCTOR (instructor1) · Start: signed out · Steps: wrong password · Expected/actual: \"Email or password is incorrect\", no session · TEST-01-13",
+  "F01-2-instructor-home": "F-01 AC-01-01, AC-01-04 · Role: INSTRUCTOR · Steps: correct login · Expected/actual: Instructor One / INSTRUCTOR shown from GET /api/auth/me · TEST-01-13",
+  "F01-3-roster": "F-01 AC-01-08 · Role: INSTRUCTOR · Steps: open the CPE334 roster · Expected/actual: the course's enrolled students · TEST-01-13",
+  "F01-4-after-logout": "F-01 AC-01-06 · Steps: log out · Expected/actual: back on Sign in; the old session is revoked · TEST-01-13",
+  "F01-5-student-roster-403": "F-01 AC-01-07 (backend access) · Role: STUDENT · Steps: call GET /api/courses/1/roster directly in the browser · Expected/actual: the API answers 403 FORBIDDEN without data (not only a hidden button) · TEST-01-13b",
+  "F02-1-student-validation": "F-02 AC-02-03 · Role: STUDENT (Team Alpha) · Steps: save a draft with an empty title · Expected/actual: field message, nothing saved · TEST-02-20",
+  "F02-2-student-submitted": "F-02 AC-02-05 · Role: STUDENT · Steps: save draft, submit · Expected/actual: DRAFT → SUBMITTED with the submit time · TEST-02-20",
+  "F02-3-instructor-reject-reason": "F-02 AC-02-09, BR-04 (rule) · Role: INSTRUCTOR · Steps: reject; the reason is required · Expected/actual: rejected only with a reason · TEST-02-20",
+  "F02-4-student-sees-rejection": "F-02 AC-02-13 · Role: STUDENT · Expected/actual: REJECTED with the instructor's reason \"please narrow it to one faculty\" read back from the database · TEST-02-20",
+  "F02-5-instructor-all-proposals": "F-02 AC-02-08, AC-02-13 · Role: INSTRUCTOR · Steps: team resubmits a new proposal (BR-01 after REJECTED), instructor approves · Expected/actual: list shows REJECTED and APPROVED · TEST-02-20",
+  "F02-6-student-approved": "F-02 AC-02-14 · Role: STUDENT · Expected/actual: the team sees APPROVED with decider and time · TEST-02-20",
+  "F02-7-other-team-403": "F-02 AC-02-10, AC-02-11 (ownership, backend) · Role: STUDENT of Team Beta · Steps: request Team Alpha's proposal through the API · Expected/actual: 403 FORBIDDEN, no proposal data · TEST-02-20b",
+  "F07-1-student-rated": "F-07 AC-07-01, AC-07-02, AC-07-05, AC-07-09 · Role: STUDENT (student1, Team Alpha) · Start: approved team, milestone M1 · Steps: submit without a score (refused: \"Choose a score from 1 to 5\"), rate Student Two 4 · Expected/actual: \"Rated: 4\", the submit button is gone (once per milestone), student1 is not listed (no self-rating, BR-13) · TEST-07-10",
+  "F07-2-instructor-summary": "F-07 AC-07-07 · Role: INSTRUCTOR · Expected/actual: Student Two average 4.00 from 1 rating, comment \"Wrote most of the API tests\" read back from the database · TEST-07-10",
+  "F08-1-instructor-dashboard": "F-08 AC-08-01 … AC-08-04, AC-08-07 · Role: INSTRUCTOR · Expected/actual: Team Alpha APPROVED, M1 \"Submitted v2\" and \"85 / 100 ✓\", released weighted score 17.00 (85/100 × 20 %); Team Beta \"No proposal\", M1 \"Not submitted\"; totals \"Approved 1\". The same test checks that a student gets 403 from GET /api/courses/1/dashboard · TEST-08-07",
+  "L7-1-student-submitted-withdraw-button": "Lab 7 change AC-02-15, AC-02-18 · Role: STUDENT · Start: proposal SUBMITTED before the deadline · Expected/actual: Withdraw button offered · TEST-02-24",
+  "L7-2-student-withdrawn-draft": "Lab 7 AC-02-15 · Role: STUDENT · Steps: withdraw · Expected/actual: SUBMITTED → DRAFT, editable again · TEST-02-24",
+  "L7-3-instructor-sees-resubmission": "Lab 7 AC-02-18 · Role: INSTRUCTOR · Steps: team edits and submits again · Expected/actual: SUBMITTED in the instructor list · TEST-02-24",
+  "L7-4-instructor-stale-approve": "Lab 7 AC-02-19 (rule rejection) · Role: INSTRUCTOR · Start: list opened while SUBMITTED; the team withdrew meanwhile · Steps: Approve · Expected/actual: 409 → \"This proposal is no longer submitted. The list has been refreshed.\" · TEST-02-25"
+}

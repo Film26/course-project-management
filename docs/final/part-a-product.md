@@ -47,7 +47,7 @@ The demonstrations required by the brief are:
 | A meaningful rule rejection | F04-2 (BR-09: total weight would be 101 %, nothing added); F02-3/F02-4 (BR-04 reject reason required); TEST-07-05 `SELF_RATING` / `NOT_A_TEAMMATE` (API, Part D §2) |
 | Backend/API evidence for a forbidden role or ownership | F02-7 (other team's proposal → 403 from the API); test excerpt "access restriction" in Part D §2 (asserts 401/403 and that no data is returned); post-deployment check of every feature without a session → 401 (Part D §4) |
 
-The figures follow in the PDF (built by `build-final.mjs` from this commit).
+The figures follow in the PDF. The PDF is built by `docs/final/pdf-builder/build-final.mjs`, which reads every file with `git show <tag>:<path>`, so figures and documents come from the submitted commit (it needs `marked` installed, see debt TD-10).
 
 ## A4. Error handling and recovery
 

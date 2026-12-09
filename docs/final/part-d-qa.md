@@ -58,7 +58,7 @@ Deployed URL: `https://cpms-t4xsm3f7aa-as.a.run.app` · version shown by `/api/v
 | Pipeline | merge into `main` → `deploy.yml`: reuse CI → image tagged with the full commit SHA in Artifact Registry → Cloud Run job `cpms-migrate` (`prisma migrate deploy` + idempotent seed) → Cloud Run service `cpms` by digest → smoke test of the public URL |
 | Platform | Cloud Run (asia-southeast1), Cloud SQL for PostgreSQL 16 `cpms-pg`, Secret Manager (`cpms-database-url`, `cpms-seed-password`), GitHub → GCP through Workload Identity Federation (no key file) |
 | Migrations in the final release | new: `20261128120000_f07_peer_ratings` (additive table `PeerRating`); F-08 adds no migration |
-| Post-deploy check before the final release | `docs/final/evidence/post-deploy-before-final-f0599f6.txt`: version, readiness and 14 protected routes PASS (401 without session); F-07 and F-08 routes 404 because they are not deployed yet — expected |
+| Post-deploy check before the final release | `docs/final/evidence/post-deploy-before-final-f0599f6.txt`: version + ready + 13 / 16 protected routes PASS (401 without session); 3 routes of F-07/F-08 → 404 because they are not deployed yet — expected |
 | Post-deploy check of the final release | ⟦`docs/final/evidence/post-deploy-final.txt`: expected 18 / 18 PASS⟧ |
 | Durable data after restart / redeploy | Lab 5 check (Issue #25): a saved proposal was still present after a restart (`cpms-00002-s67`) and a redeploy (`cpms-00003-h49`). Final check: ⟦record a value created on the previous revision (e.g. Team Alpha's M1 v2 submission, `/api/version` before) and read it back after the final deploy created a new revision — screenshot + revision names⟧ |
 | Rollback | Actions → Deploy demo → Run workflow with `image_tag` = full SHA of an earlier release (tested in Lab 5 Ep.8) |
@@ -81,9 +81,10 @@ Deployed URL: `https://cpms-t4xsm3f7aa-as.a.run.app` · version shown by `/api/v
 |---|---|---|
 | #36 residual data: proposal #3 on the deployed database keeps the empty reason saved by the defective build `8e89112` | Display only; new decisions cannot store an empty reason | UAT Team to accept, or correct the row with a one-off script |
 | E2E tests run locally, not in CI | A UI regression is caught only when a developer runs Playwright | see debt TD-01 |
-| NFR-10 measured locally; reference run on the separate `cpms-perf` service ⟦TO FILL / not done⟧ | Performance on Cloud Run with 50 teams not shown if not done | `server/scripts/seed-perf.js` + `perf-lists.js` from Cloud Shell (runbook step 7) |
-| NFR-07 last measured by a person on 9 Nov (21 min 36 s, not met); scripted rerun on 9 Dec: 64 s for the commands only | The README fix for PostgreSQL (G-06) is in place but its effect on a person is not measured ⟦unless the teammate's rerun is recorded⟧ | teammate repeats the clean-clone run with a stopwatch (runbook step 8) |
+| NFR-10: PASS local only; reference run on the separate `cpms-perf` service SKIPPED ⟦unless runbook step 7 is done⟧ | Performance on Cloud Run with 50 teams not shown if not done | `server/scripts/seed-perf.js` + `perf-lists.js` from Cloud Shell (runbook step 7) |
+| NFR-07: **FAIL** on the latest person run (9 Nov, 21 min 36 s > 15 min); the 9 Dec scripted run (64 s, PostgreSQL and npm cache already present) measures the commands only and does not replace a person run | The README fix for PostgreSQL (G-06) is in place but its effect on a person is not measured ⟦unless the teammate's rerun is recorded⟧ | teammate repeats the clean-clone run with a stopwatch (runbook step 8) |
 | Withdraw leaves no audit entry (Lab 7 contract §9) | An instructor cannot see that a team submitted then withdrew | propose an FR-22 extension |
+| The final-documents PR #86 has base `feature/F-08-dashboard`, so CI (which runs on PRs into `sprint-*`) has not run on it | None for the code (docs only), but CI must pass before merge | change the base to `sprint-3` after #85 is merged and wait for CI |
 
 ### D5.3 Technical debt (design or implementation compromises — not unfinished features)
 
@@ -96,6 +97,9 @@ Deployed URL: `https://cpms-t4xsm3f7aa-as.a.run.app` · version shown by `/api/v
 | TD-05 | No login rate limiting | Password guessing is not slowed down | Medium | per-IP/per-account limiter on `/api/auth/login` |
 | TD-06 | Deadline check duplicated in `submitProposal` and `withdrawProposal` | BR-02 change must be made twice | Low | extract `assertBeforeDeadline` |
 | TD-07 | Withdraw button visibility uses the browser clock | Button may show/hide wrongly near the deadline (API still decides) | Low | use server time from `GET my-team` |
+| TD-08 | The coverage tool `@vitest/coverage-v8` is not in `devDependencies` (installed with `--no-save` for the NFR-11 measurement) | NFR-11 cannot be repeated after `npm ci` | Low | add the dependency and a `test:coverage` script, run it in CI |
+| TD-09 | `npm audit --omit=dev` (9 Dec, `1d19c6b`): 4 high (`effect`, `deepmerge-ts` through `@prisma/config`); with dev dependencies 8 (1 moderate, 4 high, 3 critical) | Known vulnerable transitive packages ship in the image | Medium | upgrade Prisma, rerun the full test suite |
+| TD-10 | The Final PDF builder (`build-final.mjs`) needs the `marked` package, which is not a project dependency; a copy of the builder and its config is kept in `docs/final/pdf-builder/` | Rebuilding the PDF needs one extra install step | Low | add `marked` as a dev dependency or move the builder into `scripts/` |
 
 ## D6. Product Definition of Done review
 
@@ -104,10 +108,10 @@ Deployed URL: `https://cpms-t4xsm3f7aa-as.a.run.app` · version shown by `/api/v
 | Every required feature implemented with its domain behaviour | Part A §A1: F-01 … F-09 and the Lab 7 change | ⟦Yes after release of #84/#85⟧ |
 | Contract (design, AC, STS) committed before implementation | contract commits precede RED commits in every chain (Part B §B3–B5) | Yes |
 | Tests run, RED → GREEN kept for rule work | Part B §B5 | Yes |
-| PR into the sprint branch reviewed by the other student | most PRs; exceptions disclosed in Part B §B6; #84/#85 ⟦review date⟧ | Partly (disclosed) |
+| PR into the sprint branch reviewed by the other student | most PRs; exceptions disclosed in Part B §B6 (no review, approval before the code was pushed); #84/#85 ⟦review date⟧ | **Partly** (disclosed) |
 | All tests pass on the final commit; required tests enabled | D1 | ⟦after final run⟧ |
 | Independent acceptance and re-test | D3 | ⟦after UAT Team re-test⟧ |
-| Release PR into `main` reviewed and tagged; deployed through the pipeline | D4, Part B §B2 | ⟦after release⟧ |
+| Release PRs into `staging` and `main` reviewed **by the teammate**, tagged, deployed through the pipeline | D4, Part B §B2, §B6: teammate release review for `v1.0-sprint1` and `v2.1-lab7`; `v2.0-sprint2` and `d2-candidate` were approved only by Nontok9164 (outside the team) | **Not met for earlier releases** (disclosed); final release ⟦after jaruwan18 approves both release PRs⟧ |
 | Durable data after restart/redeploy | D4 | ⟦final check⟧ (Lab 5 check passed) |
 | Documents and traceability current; incomplete work disclosed | Part C (`traceability.md` v1.0), this section | Yes |
 | Configuration via environment, no secrets in Git or PDF | D7; `.env*` git-ignored, secrets in Secret Manager | Yes |

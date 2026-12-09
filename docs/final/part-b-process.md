@@ -67,7 +67,9 @@ Branches: `feature/F-0x-*`, `fix/<issue>-*`, `docs/*`, sprint branches `sprint-1
 
 | Deviation | Records | Effect / follow-up |
 |---|---|---|
-| PRs merged into a sprint branch without a review | #56 (F-03), #57 (F-05), #61, #62 (F-09 A2/A3), #63, #83; #5 (replaced by the reviewed release PR #15) | The Sprint 2 code was reviewed afterwards in the release PR #59 (jaruwan18, findings fixed in #64); F-09 A2/A3 were covered by the D2 release review. A ruleset requiring 1 approval on `sprint-*` is listed as debt (Part D §5) |
+| PRs merged into a sprint branch without a review | #56 (F-03), #57 (F-05), #61, #62 (F-09 A2/A3), #63, #83; #5 (replaced by the reviewed release PR #15) | The Sprint 2 code (F-03, F-05, F-06) was reviewed afterwards by jaruwan18 in the release PR #59 (review *commented*, findings R-04 … R-07). #59 was **closed, not merged**; Sprint 2 was released through #67 → #69 instead. The fixes for R-04 … R-07 (PR #64) were approved by Nontok9164, not by jaruwan18. F-09 A2/A3 (#62) had no review by a team member. A ruleset requiring 1 approval on `sprint-*` is listed as debt (Part D §5) |
+| Approval given before the code was pushed | #47: jaruwan18 approved on 25 Nov 08:46 UTC at `a2beb6c` (F-06 contract v1.1 only); the F-03 (`10ce17a`), F-05 (`fef1a22`) and F-06 (`34ad6c6`) code was pushed to the same PR afterwards and merged at 16:48 UTC without a new review | The approval of #47 covers the contract only; the code was first reviewed in #59 (above) |
+| Release PRs approved by someone outside team TH-034 | Nontok9164 (67070507207, a classmate who is **not** a member of team TH-034) approved #38, #64, #67, #69, #70, #71, #81 and also reviewed #30 and #77 | These approvals are an outside review, not the teammate review required by the team DoD. Releases `v2.0-sprint2` (#67, #69) and `d2-candidate` (#70, #71) therefore had **no release review by the teammate**; `v1.0-sprint1` (#15) and `v2.1-lab7` (#78, #79) did. For the final release, jaruwan18 approves both release PRs (runbook step 4) |
 | Contract PRs merged while the latest review was *changes requested* | #50 (F-08 contract), #53 (D2 docs), #77 (Lab 7) | The requested changes were made in follow-up commits (F-08 v1.1 `3366d0a`; #77 fixes `3182796`) |
 | Docs-only merge `sprint-3` → `main` without `staging` | #81 | Application code unchanged (`f0142cd` = `f0599f6` code) |
 | F-07 and F-08 PRs opened 28 Nov, not reviewed until ⟦TO FILL: review date⟧ | #84, #85 | Final release waited for the review (Part D §6) |
@@ -80,7 +82,7 @@ Branches: `feature/F-0x-*`, `fix/<issue>-*`, `docs/*`, sprint branches `sprint-1
 | Sprint 1 | F-01 authentication (PR #3) | F-02 proposal workflow (PR #6); clean-clone setup fix and NFR-07 run (PR #10) |
 | Lab 5 deployment | deploy scripts, GCP setup, deployment document | Dockerfile (#17), CI on PRs (#19), deploy pipeline (#28) |
 | Lab 6 UAT | defect #36 fix (#37), UAT package | review of #37, #34, #35 |
-| Sprint 2 | F-03, F-04, F-05, F-06 (plan v0.4 reallocation) | reviewer of #47, #48, release review #59 |
+| Sprint 2 / D2 | F-03, F-04, F-05, F-06 (plan v0.4 reallocation) | reviewer of #47 (contract only), #48, #50 (changes requested), #52, #53 (changes requested), #54, #58, #59 (code review of F-03/F-05/F-06, findings R-04 … R-07), #60 (changes requested) |
 | Sprint 3 / Lab 7 | F-09, Lab 7 change, F-07, F-08, final documents | reviewer of #75, #77, #78, #79; Lab 7 manual test; ⟦TO FILL: review of #84/#85, final UAT coordination, demo video⟧ |
 | Demo video | ⟦presenter, segments⟧ | ⟦presenter, segments⟧ |
 
@@ -88,4 +90,4 @@ Plan v0.3 and v0.4 (`docs/sprints/plan.md`) record why F-03, F-05, F-07 and F-09
 
 ## B8. AI-use declaration
 
-Claude Code (Anthropic) was used by 67070507202 throughout the project to draft contracts, tests, code, scripts and documents, to run tests and Git/GitHub commands, and to assemble this PDF (including this Final report and the updated traceability). Every result shown in this PDF comes from the repository, CI, GitHub and the deployed application, not from AI output. Reviews, UAT and the demo video were done by people (named in each record). AI was not used to write reviews or UAT results on anyone's behalf.
+Both students used Claude Code (Anthropic). 67070507202: contracts, tests, code, scripts, documents and this PDF (including this Final report and the updated traceability), and running tests and Git/GitHub commands. 67070507216: F-02 code and tests, setup fix, Docker/CI/deploy files, traceability, and drafts of review comments; every review was read, checked against the code and posted by 67070507216, who is responsible for its content. UAT results were written by the UAT Team only. Every result shown in this PDF comes from the repository, CI, GitHub and the deployed application, not from AI output.
