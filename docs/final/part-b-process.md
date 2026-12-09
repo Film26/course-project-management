@@ -20,7 +20,7 @@ Branches: `feature/F-0x-*`, `fix/<issue>-*`, `docs/*`, sprint branches `sprint-1
 | Deliverable 2 candidate | 26 Nov 07:01 | + F-09 audit log, Sprint 3 contracts | #70, #71 (Nontok9164) | `ae801be` / `d2-candidate` | `cpms-00007-zhs` |
 | Lab 7 change | 27 Nov 18:10 | withdraw a submitted proposal (Issue #74) | #78 → staging, #79 → main (jaruwan18) | `f0142cd` / `v2.1-lab7` | `cpms-00008-vtz` |
 | Lab 7 docs | 28 Nov 12:10 | documents only | #81 (Nontok9164) | `f0599f6` | `cpms-00009-2ft` |
-| **Final** | ⟦TO FILL⟧ | + F-07 peer evaluation, F-08 dashboard, final documents | #84, #85, #88 → `sprint-3`; #87 → `staging`; ⟦staging → main PR⟧ (reviews by jaruwan18 from the account Nontok9164) | ⟦commit / `v3.0-final`⟧ | ⟦revision⟧ |
+| **Final** | 9 Dec 16:29 | + F-07 peer evaluation, F-08 dashboard, final documents | #84, #85, #88 → `sprint-3`; #89 → `staging` (replaces #87, closed); #90 → `main` (reviews by jaruwan18 from the account Nontok9164, B6) | `fc65388` / `v3.0-final` | `cpms-00010-k7t` (Deploy demo run 48349638996) |
 
 ## B3. Selected Issue/PR chain 1 — Sprint 2: F-04 Course milestones (BR-09)
 
@@ -71,9 +71,10 @@ Branches: `feature/F-0x-*`, `fix/<issue>-*`, `docs/*`, sprint branches `sprint-1
 | Approval given before the code was pushed | #47: jaruwan18 approved on 25 Nov 08:46 UTC at `a2beb6c` (F-06 contract v1.1 only); the F-03 (`10ce17a`), F-05 (`fef1a22`) and F-06 (`34ad6c6`) code was pushed to the same PR afterwards and merged at 16:48 UTC without a new review | The approval of #47 covers the contract only; the code was first reviewed in #59 (above) |
 | Release PRs approved by someone outside team TH-034 | Nontok9164 (67070507207, a classmate who is **not** a member of team TH-034) approved #38, #64, #67, #69, #70, #71, #81 and also reviewed #30 and #77 | These approvals are an outside review, not the teammate review required by the team DoD. Releases `v2.0-sprint2` (#67, #69) and `d2-candidate` (#70, #71) therefore had **no release review by the teammate**; `v1.0-sprint1` (#15) and `v2.1-lab7` (#78, #79) did. For the final release, jaruwan18 approves both release PRs (runbook step 4) |
 | Contract PRs merged while the latest review was *changes requested* | #50 (F-08 contract), #53 (D2 docs), #77 (Lab 7) | The requested changes were made in follow-up commits (F-08 v1.1 `3366d0a`; #77 fixes `3182796`) |
+| Release PR closed and the branch deleted during the final release | #87 closed 9 Dec; `sprint-3` was deleted on GitHub and restored at the merge of #88 (`5144fe3`) | No commit lost; the release went through #89 (`sprint-3` → `staging`) and #90 (`staging` → `main`) |
 | Docs-only merge `sprint-3` → `main` without `staging` | #81 | Application code unchanged (`f0142cd` = `f0599f6` code) |
 | F-07 and F-08 PRs opened 28 Nov, reviewed 9 Dec | #84 approved 16:10 UTC, #85 approved 16:11 UTC, both merged 16:13 UTC | Final release waited for the review (Part D §6) |
-| Final reviews written by jaruwan18 from the account **Nontok9164** | #84, #85, #87, #88 and the final release PR | jaruwan18 (67070507216) wrote these reviews using the account Nontok9164 with the permission of its owner (67070507207). GitHub therefore shows Nontok9164 as the reviewer; the reviewer in fact is the teammate |
+| Final reviews written by jaruwan18 from the account **Nontok9164** | #84, #85, #87, #88, #89, #90 | jaruwan18 (67070507216) wrote these reviews using the account Nontok9164 with the permission of its owner (67070507207). GitHub therefore shows Nontok9164 as the reviewer; the reviewer in fact is the teammate |
 | Stacked docs PR merged into the wrong base and without re-review | #86 (base still `feature/F-08-dashboard`, merged 9 Dec 16:14 UTC after #85; latest review *changes requested*, fixes `36934a3` not re-reviewed) | The documents did not reach `sprint-3`; they were brought in by #88, which carries the review of the fixes |
 
 ## B7. Contributions
@@ -85,7 +86,7 @@ Branches: `feature/F-0x-*`, `fix/<issue>-*`, `docs/*`, sprint branches `sprint-1
 | Lab 5 deployment | deploy scripts, GCP setup, deployment document | Dockerfile (#17), CI on PRs (#19), deploy pipeline (#28) |
 | Lab 6 UAT | defect #36 fix (#37), UAT package | review of #37, #34, #35 |
 | Sprint 2 / D2 | F-03, F-04, F-05, F-06 (plan v0.4 reallocation) | reviewer of #47 (contract only), #48, #50 (changes requested), #52, #53 (changes requested), #54, #58, #59 (code review of F-03/F-05/F-06, findings R-04 … R-07), #60 (changes requested) |
-| Sprint 3 / Lab 7 | F-09, Lab 7 change, F-07, F-08, final documents | reviewer of #75, #77, #78, #79; Lab 7 manual test; reviewer of #84, #85, #87, #88 (from the account Nontok9164, see B6) and of #86 (changes requested); ⟦TO FILL: final UAT coordination, demo video⟧ |
+| Sprint 3 / Lab 7 | F-09, Lab 7 change, F-07, F-08, final documents | reviewer of #75, #77, #78, #79; Lab 7 manual test; reviewer of #84, #85, #87, #88, #89, #90 (from the account Nontok9164, see B6) and of #86 (changes requested); ⟦TO FILL: final UAT coordination, demo video⟧ |
 | Demo video | ⟦presenter, segments⟧ | ⟦presenter, segments⟧ |
 
 Plan v0.3 and v0.4 (`docs/sprints/plan.md`) record why F-03, F-05, F-07 and F-09 moved to 67070507202 and that 67070507216 became the reviewer of all Sprint 2 and Sprint 3 feature PRs; both changes were approved by 67070507216 in the PR reviews.

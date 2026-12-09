@@ -1,0 +1,103 @@
+﻿ ✓ tests/team.api.test.js (16 tests) 8092ms
+   ✓ join codes (T7) > TEST-03-02 every team gets a unique 8-character code from the allowed alphabet (AC-03-01)  654ms
+   ✓ create team — POST /api/courses/:courseId/teams (FR-10) > TEST-03-05 an enrolled student without a team creates one and is its only member; userId in the body is ignored (AC-03-01)  587ms
+   ✓ create team — POST /api/courses/:courseId/teams (FR-10) > TEST-03-06 an invalid or duplicate team name is rejected and nothing is stored (AC-03-02)  489ms
+   ✓ join team — POST /api/courses/:courseId/teams/join (FR-11, BR-06, BR-07) > TEST-03-07 an enrolled student joins with a valid code; lower case and spaces are accepted (AC-03-03)  369ms
+   ✓ join team — POST /api/courses/:courseId/teams/join (FR-11, BR-06, BR-07) > TEST-03-08 a student already in a team cannot create or join another; concurrent joins store one membership (AC-03-04, BR-06)  573ms
+   ✓ join team — POST /api/courses/:courseId/teams/join (FR-11, BR-06, BR-07) > TEST-03-09 the max-th member is accepted, a full team is rejected, and two joins for the last place store one (AC-03-05, BR-07)  597ms
+   ✓ join team — POST /api/courses/:courseId/teams/join (FR-11, BR-06, BR-07) > TEST-03-10 a malformed code → 400; a code of no team in this course (also another course's team) → 404 (AC-03-06)  344ms
+   ✓ leave team — POST /api/teams/:teamId/leave (FR-12, BR-08) > TEST-03-11 a member leaves; the last member leaving deletes a team without proposals and keeps one with proposals (AC-03-07)  442ms
+   ✓ leave team — POST /api/teams/:teamId/leave (FR-12, BR-08) > TEST-03-12 an APPROVED proposal locks join and leave; a team with only a REJECTED proposal is not locked (AC-03-08, BR-08)  449ms
+   ✓ BR-07 on proposal submit — POST /api/proposals/:id/submit (F-02 v1.3) > TEST-03-13 a team below the minimum size cannot submit; with exactly the minimum it can (AC-03-09)  360ms
+   ✓ access control (NFR-02, NFR-03) > TEST-03-14 instructors, students outside the course and non-members are refused (AC-03-10)  536ms
+   ✓ views (FR-10, FR-04) > TEST-03-16 members see their code and size; the instructor sees codes and unassigned students; other teams never see a code (AC-03-12)  477ms
+   ✓ BR-07 on approval — PR #59 review (F-03 v1.3, F-02 v1.5) > TEST-03-13b a member leaves after submit; approving the now too-small team → 409 TEAM_TOO_SMALL, proposal stays SUBMITTED (AC-03-09)  390ms
+   ✓ BR-07 on approval — PR #59 review (F-03 v1.3, F-02 v1.5) > TEST-03-13c rejecting a too-small team is still allowed (BR-07 only guards approval)  327ms
+   ✓ BR-07 on approval — PR #59 review (F-03 v1.3, F-02 v1.5) > TEST-03-17b a join racing the deletion of an empty team gives 200 or 404, never 500 (PR #59 review point 3)  1191ms
+ ✓ tests/grade.api.test.js (12 tests) 5879ms
+   ✓ grade — PUT /api/submissions/:id/grade (FR-17) > TEST-06-04 the course instructor grades the current version and can change it before release (AC-06-01)  721ms
+   ✓ grade — PUT /api/submissions/:id/grade (FR-17) > TEST-06-05 invalid scores and feedback → 400 naming the field; 0 and maxScore are accepted (AC-06-02)  402ms
+   ✓ release — POST /api/submissions/:id/grade/release (FR-17, D-08) > TEST-06-07 not graded, before due, released, released again, edit after release (AC-06-04)  390ms
+   ✓ student view — GET /api/courses/:courseId/my-grades (FR-18, BR-12) > TEST-06-08 members see released grades of their own team only (AC-06-05)  343ms
+   ✓ cross-feature rules (G6) > TEST-06-09 after release the team cannot submit again; maxScore cannot drop below a score (AC-06-06)  349ms
+   ✓ access control (NFR-02, NFR-03) > TEST-06-10 students cannot grade or release; other instructors are refused; no team → 409 (AC-06-07)  384ms
+   ✓ concurrency (G8, AC-06-10) > TEST-06-13c a grade racing a maxScore decrease never leaves a score above maxScore (G6, PR #59 review point 4)  709ms
+   ✓ concurrency (G8, AC-06-10) > TEST-06-13a a submit of v2 racing a grade of v1 never leaves a releasable grade on an old version  943ms
+   ✓ concurrency (G8, AC-06-10) > TEST-06-13b an edit racing a release never changes a released grade  817ms
+ ✓ tests/proposal.api.test.js (16 tests) 5830ms
+   ✓ create proposal — POST /api/teams/:teamId/proposals > TEST-02-05 a team member creates a DRAFT for their own team; client-supplied status/teamId are ignored (AC-02-01)  628ms
+   ✓ create proposal — POST /api/teams/:teamId/proposals > TEST-02-06 a second active proposal is rejected while DRAFT, SUBMITTED or APPROVED exists (AC-02-02, BR-01)  352ms
+   ✓ create proposal — POST /api/teams/:teamId/proposals > TEST-02-07 after a rejection the team may create a new proposal and the rejected one is kept (AC-02-02, D-05)  324ms
+   ✓ create proposal — POST /api/teams/:teamId/proposals > TEST-02-08 concurrent creates for the same team store exactly one proposal (AC-02-02, NFR-06)  522ms
+   ✓ create proposal — POST /api/teams/:teamId/proposals > TEST-02-09 invalid input → 400 VALIDATION_ERROR naming the fields, nothing stored or changed (AC-02-03)  374ms
+   ✓ edit and submit — PATCH /api/proposals/:id, POST /api/proposals/:id/submit > TEST-02-10 a DRAFT can be edited; a SUBMITTED proposal cannot (AC-02-04)  303ms
+   ✓ edit and submit — PATCH /api/proposals/:id, POST /api/proposals/:id/submit > TEST-02-13 transitions outside the state machine → 409 INVALID_TRANSITION, status unchanged (AC-02-07, BR-03)  374ms
+   ✓ decide — POST /api/proposals/:id/approve | reject > TEST-02-14 the course instructor approves a SUBMITTED proposal; decider and time are stored (AC-02-08)  322ms
+   ✓ decide — POST /api/proposals/:id/approve | reject > TEST-02-15 reject needs a reason of 1–500 chars; invalid reasons change nothing (AC-02-09, BR-04)  425ms
+   ✓ decide — POST /api/proposals/:id/approve | reject > TEST-02-15b Issue #36 (UAT-06c): reject with an empty or blank reason → 400, proposal stays SUBMITTED (AC-02-09, BR-04)  324ms
+   ✓ access control (BR-05, NFR-02, NFR-03) > TEST-02-16 a non-member student and an instructor cannot create, read, edit or submit a team proposal (AC-02-10)  355ms
+   ✓ access control (BR-05, NFR-02, NFR-03) > TEST-02-17 students cannot list or decide; an instructor of another course cannot read, list or decide (AC-02-11)  424ms
+   ✓ view proposals (FR-07, FR-09) > TEST-02-19 members see their team and decisions; the instructor lists and filters the course (AC-02-13)  336ms
+ ✓ tests/peer.api.test.js (11 tests) 4277ms
+   ✓ rate — POST /api/milestones/:id/peer-ratings (FR-19, BR-13) > TEST-07-03 a member rates a teammate; the rater comes from the session (AC-07-01)  557ms
+   ✓ rate — POST /api/milestones/:id/peer-ratings (FR-19, BR-13) > TEST-07-04 invalid input → 400 naming the field, nothing stored; scores 1 and 5 are accepted (AC-07-02)  444ms
+   ✓ rate — POST /api/milestones/:id/peer-ratings (FR-19, BR-13) > TEST-07-05 self, another team, unknown user and a former member are refused (AC-07-03, AC-07-04)  404ms
+   ✓ rate — POST /api/milestones/:id/peer-ratings (FR-19, BR-13) > TEST-07-06 once per teammate and milestone; another milestone is fine; a race stores one (AC-07-05)  483ms
+   ✓ rate — POST /api/milestones/:id/peer-ratings (FR-19, BR-13) > a student without a team gets 409 NO_TEAM; an unknown milestone 404  344ms
+   ✓ my ratings — GET /api/milestones/:id/peer-ratings/mine (BR-13 privacy) > TEST-07-07 lists teammates with only the ratings the student gave (AC-07-06)  367ms
+   ✓ instructor summary — GET /api/courses/:courseId/peer-ratings (FR-20) > TEST-07-08 per-student average and count, all milestones and per milestone (AC-07-07)  367ms
+   ✓ access control (NFR-02, NFR-03) > TEST-07-09 forbidden roles and outsiders get 403 without data; no session 401 (AC-07-08)  428ms
+ ✓ tests/milestone.api.test.js (13 tests) 3984ms
+   ✓ create milestone — POST /api/courses/:courseId/milestones > TEST-04-03 the course instructor creates a milestone; dueAt is stored in UTC and courseId in the body is ignored (AC-04-01)  520ms
+   ✓ weight total — BR-09 > TEST-04-06 two concurrent creates that together exceed 100 % store exactly one (AC-04-03, NFR-06)  367ms
+   ✓ list milestones — GET /api/courses/:courseId/milestones (FR-13, FR-14) > TEST-04-09 the instructor sees milestones sorted by due date with the total; a team member sees the team status; unknown ids → 404 (AC-04-06)  317ms
+   ✓ access control (NFR-02, NFR-03) > TEST-04-10 a student cannot write; an instructor of another course cannot read or write; a student outside the course cannot read (AC-04-07)  435ms
+ ✓ tests/submission.api.test.js (10 tests) 4152ms
+   ✓ submit — POST /api/milestones/:id/submissions (FR-15) > TEST-05-05 a member of an approved team submits version 1 on time for their own team; body fields are ignored (AC-05-01)  702ms
+   ✓ submit — POST /api/milestones/:id/submissions (FR-15) > TEST-05-07 a team without an APPROVED proposal cannot submit (AC-05-03, BR-10)  344ms
+   ✓ versions and lateness (FR-16, BR-11) > TEST-05-08 resubmitting before the due date adds a version and keeps the old ones; concurrent submissions get distinct versions (AC-05-04)  469ms
+   ✓ versions and lateness (FR-16, BR-11) > TEST-05-09 after the due date a first submission is accepted and marked LATE (AC-05-05)  352ms
+   ✓ versions and lateness (FR-16, BR-11) > TEST-05-10 after the due date: refused once an on-time version exists, accepted while all versions are late (AC-05-06)  407ms
+   ✓ views (FR-14, FR-16) > TEST-05-11 status per milestone; students see only their team's versions; the instructor sees every team (AC-05-07)  420ms
+   ✓ access control (NFR-02, NFR-03) > TEST-05-12 instructors cannot submit; outsiders are refused; no team → 409; teams never see each other's versions (AC-05-08)  448ms
+   ✓ access control (NFR-02, NFR-03) > TEST-05-13 a milestone with submissions cannot be deleted (AC-05-09, F-04 M4)  422ms
+   8  * committed together or not at all. A failure here rolls the whole transaction back.
+ConnectorError(ConnectorError { user_facing_error: None, kind: QueryError(PostgresError { code: "P0001", message: "test: audit insert fails", severity: "ERROR", detail: None, column: None, hint: None }), transient: false })
+ ✓ tests/audit.api.test.js (10 tests) 4007ms
+   ✓ recording proposal decisions (A1) > TEST-09-03 approving stores one PROPOSAL_APPROVED entry with actor, team, proposal id and title (AC-09-01)  551ms
+   ✓ recording proposal decisions (A1) > TEST-09-05 a decision request that is refused stores no entry (AC-09-03)  354ms
+   ✓ recording proposal decisions (A1) > TEST-09-06 if the audit entry cannot be written, the decision is rolled back (AC-09-04, L1)  554ms
+   ✓ reading the log — GET /api/courses/:courseId/audit (FR-22) > TEST-09-07 newest first, filtered by action, paged with limit and before; invalid query → 400 (AC-09-05)  577ms
+   ✓ reading the log — GET /api/courses/:courseId/audit (FR-22) > TEST-09-08 only the course instructor reads the log (AC-09-06)  377ms
+   ✓ recording membership changes and grade release (A2, A3) > TEST-09-10 create, join and leave each store one entry with the student as actor and the team name (AC-09-08)  331ms
+   ✓ recording membership changes and grade release (A2, A3) > TEST-09-11 releasing a grade stores one GRADE_RELEASED entry with milestone, score and max score; saving a grade stores none (AC-09-09)  440ms
+ ✓ tests/auth.api.test.js (10 tests) 2931ms
+   ✓ POST /api/auth/login > TEST-01-04 valid credentials → 200, user only, HttpOnly cookie, hashed session token (AC-01-01, AC-01-09)  561ms
+   ✓ GET /api/courses — list scoped to the current user > TEST-01-14 instructor sees courses they teach; student sees courses of their team; other instructor sees none (AC-01-11)  334ms
+ ✓ tests/dashboard.api.test.js (4 tests) 2628ms
+   ✓ dashboard — GET /api/courses/:courseId/dashboard (FR-21) > TEST-08-03 rows, cells and totals match the stored records (AC-08-01 … AC-08-04)  758ms
+   ✓ dashboard — GET /api/courses/:courseId/dashboard (FR-21) > a team whose only proposals are rejected shows the newest rejected one; an empty course shows no teams  501ms
+   ✓ dashboard — GET /api/courses/:courseId/dashboard (FR-21) > TEST-08-04 the response uses a fixed number of queries, for 2 teams and for 20 teams (D4, NFR-10)  959ms
+   ✓ access control (NFR-02, NFR-03) > TEST-08-05 student and other instructor → 403 without data; no session 401; unknown 404; abc 400 (AC-08-05)  402ms
+ ✓ tests/proposal.withdraw.test.js (6 tests) 2309ms
+   ✓ withdraw — POST /api/proposals/:id/withdraw (Lab 7, BR-03 v0.4) > TEST-02-21 a member withdraws a SUBMITTED proposal, edits it and submits it again (AC-02-15)  665ms
+   ✓ withdraw — POST /api/proposals/:id/withdraw (Lab 7, BR-03 v0.4) > TEST-02-22 (b) API: deadline in 1 minute → 200; 1 minute ago → 409 DEADLINE_PASSED, unchanged (AC-02-15, AC-02-16)  325ms
+   ✓ withdraw — POST /api/proposals/:id/withdraw (Lab 7, BR-03 v0.4) > TEST-02-22 (c) only a SUBMITTED proposal can be withdrawn: DRAFT, APPROVED, REJECTED → 409 INVALID_TRANSITION (AC-02-16)  345ms
+   ✓ withdraw — POST /api/proposals/:id/withdraw (Lab 7, BR-03 v0.4) > TEST-02-23 course instructor, other instructor, other team → 403; no session → 401; unchanged (AC-02-17)  395ms
+   ✓ withdraw — POST /api/proposals/:id/withdraw (Lab 7, BR-03 v0.4) > TEST-02-25 (API) approve or reject after the team withdrew → 409 INVALID_TRANSITION, still DRAFT, no audit entry (AC-02-19)  307ms
+ ✓ tests/health.test.js (3 tests) 424ms
+   ✓ baseline > test database is migrated and writable  307ms
+ ✓ tests/deploy.test.js (5 tests) 388ms
+ ✓ tests/auth.unit.test.js (6 tests) 31ms
+ ✓ tests/milestone.unit.test.js (33 tests) 36ms
+ ✓ tests/audit.unit.test.js (16 tests) 22ms
+ ✓ tests/submission.unit.test.js (18 tests) 34ms
+ ✓ tests/proposal.unit.test.js (29 tests) 28ms
+ ✓ tests/dashboard.unit.test.js (9 tests) 39ms
+ ✓ tests/grade.unit.test.js (15 tests) 19ms
+ ✓ tests/team.unit.test.js (24 tests) 23ms
+ ✓ tests/peer.unit.test.js (16 tests) 18ms
+ Test Files  21 passed (21)
+      Tests  282 passed (282)
+   Start at  23:33:55
+   Duration  95.20s (transform 1.07s, setup 522ms, collect 17.89s, tests 45.15s, environment 14ms, prepare 8.50s)

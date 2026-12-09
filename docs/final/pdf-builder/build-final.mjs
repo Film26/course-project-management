@@ -81,9 +81,9 @@ const S1 = 'docs/sprints/sprint-1', S2 = 'docs/sprints/sprint-2', S3 = 'docs/spr
 const sections = [
   { id: 'A', title: 'Part A — Final working product (35 pts)', items: 'completion table A1 · journeys A2 · demonstrations A3 (persistence, rule rejection, 403 from the API) · error handling A4',
     html: () => md(`${F}/part-a-product.md`) +
-      '<h2>A3 figures — Sprint 1 (F-01, F-02)</h2>' + shots(`${S1}/evidence/screenshots`, ['F01-1', 'F01-5', 'F02-2', 'F02-3', 'F02-4', 'F02-6', 'F02-7']) +
-      '<h2>A3 figures — Sprint 2 (F-03 … F-06)</h2>' + shots(`${S2}/evidence/screenshots`, ['F03', 'F04', 'F05', 'F06']) +
-      '<h2>A3 figures — Sprint 3 (F-07, F-08, F-09) and the Lab 7 change</h2>' + shots(`${S3}/evidence/screenshots`, ['F07', 'F08', 'F09']) + shots('docs/labs/lab07/evidence', ['L7-1', 'L7-2', 'L7-4']) },
+      '<h2>A3 figures — Sprint 1 (F-01, F-02)</h2>' + shots(cfg.screenshotsDir ?? `${S1}/evidence/screenshots`, ['F01-1', 'F01-5', 'F02-2', 'F02-3', 'F02-4', 'F02-6', 'F02-7']) +
+      '<h2>A3 figures — Sprint 2 (F-03 … F-06)</h2>' + shots(cfg.screenshotsDir ?? `${S2}/evidence/screenshots`, ['F03', 'F04', 'F05', 'F06']) +
+      '<h2>A3 figures — Sprint 3 (F-07, F-08, F-09) and the Lab 7 change</h2>' + shots(cfg.screenshotsDir ?? `${S3}/evidence/screenshots`, ['F07', 'F08', 'F09']) + shots(cfg.screenshotsDir ?? 'docs/labs/lab07/evidence', ['L7-1', 'L7-2', 'L7-4']) },
   { id: 'B', title: 'Part B — Engineering process and team evidence (15 pts)', items: 'release table B2 · Issue/PR chains B3 (S2), B4 (S3) · TDD B5 · deviations B6 · contributions B7 · AI use B8',
     html: () => md(`${F}/part-b-process.md`) + '<h2>B5 TDD evidence of the final features (RED → GREEN)</h2>' +
       pre(`${S3}/evidence/F-07-tdd-red.txt`, 60, 'F-07 RED (c44305b)') + pre(`${S3}/evidence/F-07-tdd-green.txt`, 40, 'F-07 GREEN (06dc757)') +
