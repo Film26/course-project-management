@@ -1,0 +1,14 @@
+{
+  "F03-1-team-created": "F-03 AC-03-01, AC-03-13 · Role: STUDENT (student5, enrolled, no team) · Start: no team in CPE334 · Steps: My team → empty name refused in the form → Create team \"Team Gamma\" · Expected/actual: student5 is the only member, an 8-character join code is shown, size 1 / 3 and the BR-07 warning (minimum 2) · TEST-03-17",
+  "F03-2-student6-joined": "F-03 AC-03-03 · Role: STUDENT (student6) · Start: Team Gamma has 1 member · Steps: Join team with the code in lower case with spaces · Expected/actual: joined, 2 / 3 members, warning gone · retrieval of saved data: both members listed after reload · TEST-03-17",
+  "F03-3-after-leave": "F-03 AC-03-07, BR-07 · Role: STUDENT (student5) · Start: student6 left Team Gamma · Expected/actual: 1 / 3 members and the submit warning again · TEST-03-17",
+  "F04-1-instructor-total-100": "F-04 AC-04-01, AC-04-03 · Role: INSTRUCTOR (instructor1) · Start: seed milestones, total 90 % · Steps: field check, then add \"M4 Demo\" 10 % · Expected/actual: total exactly 100 % accepted (BR-09 boundary) · TEST-04-12",
+  "F04-2-weight-exceeded": "F-04 AC-04-03 (rule rejection) · Role: INSTRUCTOR · Start: total 100 % · Steps: add a 1 % milestone · Expected/actual: API refuses with \"Total weight would be 101 % (max 100 %)\", nothing added · TEST-04-12",
+  "F04-3-student-list": "F-04 AC-04-06 · Role: STUDENT (student1, Team Alpha) · Expected/actual: four milestones in due-date order, status \"Not submitted\", no edit buttons · TEST-04-12",
+  "F05-1-student-versions": "F-05 AC-05-01, AC-05-04 · Role: STUDENT (student1, then student2, Team Alpha with an approved proposal) · Steps: non-http link refused in the form; submit v1; teammate resubmits · Expected/actual: v2 current, v1 kept in the history (retrieval of saved data) · TEST-05-15",
+  "F05-2-instructor-view": "F-05 AC-05-07 · Role: INSTRUCTOR · Expected/actual: Team Alpha \"Submitted v2\" with 2 versions, Team Beta \"Not submitted\" · TEST-05-15",
+  "F06-1-instructor-graded": "F-06 AC-06-01, AC-06-02 · Role: INSTRUCTOR · Start: Team Alpha v1 on M1, due date passed · Steps: score 101 refused in the form, then 85 + feedback saved · Expected/actual: \"Graded (not released)\" · TEST-06-12",
+  "F06-2-student-released": "F-06 AC-06-04, AC-06-05 · Role: STUDENT (student1) · Start: before release the page showed \"No released grades yet\" · Steps: instructor releases after the due date · Expected/actual: 85 / 100 with feedback; Team Beta still sees none · TEST-06-12",
+  "F09-1-audit-log": "F-09 AC-09-01, AC-09-02, AC-09-10 · Role: INSTRUCTOR · Steps: reject Team Beta's proposal with a reason, approve Team Alpha's · Expected/actual: both decisions newest first with actor, team and reason · TEST-09-12",
+  "F09-2-filter-rejected": "F-09 AC-09-05 · Role: INSTRUCTOR · Steps: filter by \"Proposal rejected\" · Expected/actual: only the rejection is listed · TEST-09-12"
+}
