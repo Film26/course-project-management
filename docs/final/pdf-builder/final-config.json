@@ -1,9 +1,9 @@
 {
     "repoDir":  "C:/Users/Admin/course-project-management",
     "ref":  "docs/final-evidence",
-    "output":  "C:/Users/Admin/Documents/CPMS_Final_TH-034_DRAFT2.pdf",
+    "output":  "C:/Users/Admin/Documents/CPMS_Final_TH-034.pdf",
     "team":  "TH-034",
-    "date":  "⟦13 Dec 2026⟧",
+    "date":  "final release 9 Dec 2026, submitted by 13 Dec 2026",
     "students":  [
                      {
                          "name":  "น.ส.ทรรศน์วรรณ นามกา",
@@ -22,7 +22,7 @@
     "submittedCommit":  "fc653887fdb41bb8b98a116a88328c2de144c185",
     "deployedUrl":  "https://cpms-t4xsm3f7aa-as.a.run.app",
     "deployedVersion":  "/api/version = fc653887fdb41bb8b98a116a88328c2de144c185, Cloud Run revision cpms-00010-k7t (Deploy demo run 48349638996, 9 Dec 2026 16:33 UTC)",
-    "video":  "⟦YouTube (unlisted) link⟧ — timestamps in Part E",
+    "video":  "⟦YouTube link⟧ — timestamps in Part E",
     "screenshotsNote":  "written by the named Playwright E2E test on the tag v3.0-final (fc65388) after its assertions passed (Part D §D1, 13 / 13)",
     "testIdResults":  "docs/final/evidence/test-id-results-v3.0-final.md",
     "testLogs":  [

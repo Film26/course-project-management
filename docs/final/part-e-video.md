@@ -2,27 +2,22 @@
 
 | Item | Value |
 |---|---|
-| Title | CPMS — Course Project Management System · Team TH-034 · Final release ⟦v3.0-final⟧ |
-| Access | YouTube (Unlisted, "anyone with the link can view"): ⟦link⟧ |
-| Assessed release shown | ⟦commit⟧ — shown on screen from `https://cpms-t4xsm3f7aa-as.a.run.app/api/version` and the Cloud Run revision ⟦⟧ |
-| Length | ⟦≤ 4:00⟧ (Part E limit is 4 minutes) |
-| Presenters | 67070507202 น.ส.ทรรศน์วรรณ นามกา and 67070507216 น.ส.จารุวรรณ อินคา, presenting together in one place |
+| Title | CPMS — Team TH-034 — Final release v3.0-final |
+| Access | YouTube (Unlisted, "anyone with the link can view"): ⟦YouTube link⟧ |
+| Assessed release shown | tag `v3.0-final` = `fc653887fdb41bb8b98a116a88328c2de144c185`, shown on screen from `https://cpms-t4xsm3f7aa-as.a.run.app/api/version`; Cloud Run revision `cpms-00010-k7t` |
+| Length | ≤ 4:00 (limit of Part E) |
+| Presenters | P1 67070507202 น.ส.ทรรศน์วรรณ นามกา and P2 67070507216 น.ส.จารุวรรณ อินคา, presenting together in one place |
+| Script | `docs/final/video-script.md` |
 
-## Timestamp index (fill with the real times after recording)
+## Timestamp index
 
-| Time | Segment | Presenter | Shown on the deployed app |
+| Time | Segment | Presenter | Shown on the deployed application |
 |---|---|---|---|
-| 0:00 | Introduction: team, theme, final version | both | title slide (≤ 10 s), then `/api/version` in the browser |
-| ⟦0:20⟧ | J1 team + proposal: student forms a team, submits; instructor approves | ⟦⟧ | F-03, F-02 |
-| ⟦0:55⟧ | **Rule rejection:** instructor rejects with an empty reason → refused; milestone weight 101 % → refused | ⟦⟧ | BR-04, BR-09 |
-| ⟦1:25⟧ | J2 milestone: student submits v1 and v2 (history), instructor grades and releases; student sees the grade | ⟦⟧ | F-05, F-06, BR-12 |
-| ⟦2:15⟧ | **Persisted result:** reload / log out and in again — the submission history and released grade are still there | ⟦⟧ | persistence |
-| ⟦2:35⟧ | **Failure case / access:** student opens `/api/courses/1/dashboard` → 403; rating the same teammate twice → refused | ⟦⟧ | NFR-03, BR-13 |
-| ⟦2:55⟧ | J3: peer rating and the instructor dashboard + audit log | ⟦⟧ | F-07, F-08, F-09 |
-| ⟦3:30⟧ | Closing: what is complete, known limitations (Part D §5.2) | both | — |
-
-## Recording notes
-- Record the **deployed** application, not localhost; show the version first.
-- Both students appear together (one camera or screen + both voices in the same room), each presents at least two segments.
-- Slides only for the title and the closing; every feature is shown running.
-- Use the synthetic accounts; do not show the password on screen.
+| 0:00 | Introduction: team, theme, final version (`/api/version` = `fc65388`) | P1, P2 | sign-in page, `/api/version` |
+| 0:20 | J1: student5 creates a team (join code, BR-07 warning), student6 joins, proposal DRAFT → SUBMITTED | P1 | F-03, F-02 |
+| 1:05 | **Rule rejection:** reject without a reason → refused (BR-04), then approve; milestone weight over 100 % → refused (BR-09) | P1 | F-02, F-04 |
+| 1:35 | J2: late submission v1 → v2 with history (BR-11); grade 101 refused (BR-12), 85 saved and released | P2 | F-05, F-06 |
+| 2:25 | **Persisted result:** another team member logs in and reads the released grade and the submission history | P2 | persistence (Cloud SQL) |
+| 2:45 | **Failure case / access:** a student calls the instructor dashboard API → 403; peer rating once per teammate (BR-13) | P2 | NFR-03, F-07 |
+| 3:05 | J3: peer averages, course dashboard, audit log | P2 | F-07, F-08, F-09 |
+| 3:35 | Closing: completion and known limitations (Part D §D5, §D3.2) | P1, P2 | — |

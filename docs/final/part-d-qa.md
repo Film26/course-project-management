@@ -1,6 +1,6 @@
 # Final Delivery — Part D: Final QA and Product Definition of Done
 
-Values marked ⟦TO FILL⟧ can only be recorded after the final release, the independent re-test or a step done by a person. They are listed in `docs/final/release-runbook.md`. A value is never written before the check has run.
+Every value in this part comes from a check that ran on the stated commit. Checks that were not run are marked **SKIPPED** or **not performed**, with the reason.
 
 ## D1. Final build and regression results
 
@@ -35,21 +35,14 @@ Independent testers: the Lab 6 UAT Team (Jiraphat Jarernpipattada & Thanaporn Bu
 | UAT-01 … UAT-07 (Sprint 1, `docs/uat/sprint-1-uat-cases.md`) | UAT Team, rounds 1–2 (Lab 6) | `c83a17a`, `8e89112` | UAT-06c failed → defect #36 | Yes: F-02 changed (#36 fix, BR-07 at submit/approval, Lab 7 withdraw) |
 | #36 re-test | posted by Nontok9164 on 23 Nov (not the UAT Team's account) | `463411f` | PASS (reported) | Yes: confirmation from the UAT Team's own account is still pending |
 
-### D3.2 Final re-test (to be filled by the UAT Team on the deployed final release)
+### D3.2 Final re-test — not performed
 
-Deployed URL: `https://cpms-t4xsm3f7aa-as.a.run.app` · version shown by `/api/version`: `fc653887fdb41bb8b98a116a88328c2de144c185` (revision `cpms-00010-k7t`) · accounts: synthetic seed accounts given through the private course hand-off (no password in this PDF).
+The team decided on 9 Dec 2026 not to run a final independent UAT re-test of `v3.0-final`. A re-test sheet with nine cases (RT-01 … RT-09) was prepared (`docs/final/uat-retest-sheet.md`) but was not sent to the UAT Team, so **no independent acceptance exists for the Sprint 2 and Sprint 3 features (F-03 … F-09) or for the Lab 7 change**, and the UAT Team's own confirmation of the #36 fix is still missing.
 
-| ID | Journey (steps in `docs/final/uat-retest-sheet.md`) | Expected | Actual | Result | Tester | Date / version |
-|---|---|---|---|---|---|---|
-| RT-01 (UAT-01) | Student submits a proposal, instructor approves | `SUBMITTED` then `APPROVED`, decider and time shown | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦⟧ |
-| RT-02 (UAT-06, #36) | Reject without reason, then with reason | blank reason refused (400 message), proposal stays `SUBMITTED`; with reason → `REJECTED`, reason visible to the team | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦⟧ |
-| RT-03 (UAT-04) | Student opens another team's proposal | 403, no data | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦⟧ |
-| RT-04 (UAT-05) | Student calls an instructor function | 403 | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦⟧ |
-| RT-05 (Lab 7) | Withdraw a submitted proposal before the deadline, edit, submit again | `DRAFT`, then `SUBMITTED` again | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦⟧ |
-| RT-06 (S2) | Create team, join by code; submit a milestone URL twice | team of 2; v2 current, v1 in history | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦⟧ |
-| RT-07 (S2) | Instructor grades 101 then 85, releases | 101 refused; 85 visible to the team only after release | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦⟧ |
-| RT-08 (S3) | Student rates a teammate twice and rates self | first rating saved; second → "already rated"; self → refused | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦⟧ |
-| RT-09 (S3) | Instructor opens dashboard and audit log | dashboard matches the actions above; audit lists decision, membership and grade release | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦⟧ |
+What exists instead (developer and teammate checks, **not** independent acceptance):
+- automated regression on the final commit: 282 server and 13 E2E tests, including every journey of RT-01 … RT-09 (Part D §D1);
+- the Lab 7 manual test by jaruwan18 on the deployed release (28 Nov, MT-1 … MT-6, `docs/labs/lab07/evidence/manual/manual-test-results.md`);
+- the demonstration video on the deployed final release (Part E).
 
 ## D4. Deployment, post-deployment checks and durable data
 
@@ -60,7 +53,7 @@ Deployed URL: `https://cpms-t4xsm3f7aa-as.a.run.app` · version shown by `/api/v
 | Migrations in the final release | new: `20261128120000_f07_peer_ratings` (additive table `PeerRating`); F-08 adds no migration |
 | Post-deploy check before the final release | `docs/final/evidence/post-deploy-before-final-f0599f6.txt`: version + ready + 13 / 16 protected routes PASS (401 without session); 3 routes of F-07/F-08 → 404 because they are not deployed yet — expected |
 | Post-deploy check of the final release | `docs/final/evidence/post-deploy-final-v3.0-final.txt` (9 Dec 16:33 UTC): version `fc65388`, ready (db connected) and 16 / 16 protected routes of F-01 … F-09 → 401: **18 / 18 PASS** |
-| Durable data after restart / redeploy | Lab 5 check (Issue #25): a saved proposal was still present after a restart (`cpms-00002-s67`) and a redeploy (`cpms-00003-h49`). Final check: ⟦record a value created on the previous revision (e.g. Team Alpha's M1 v2 submission, `/api/version` before) and read it back after the final deploy created a new revision — screenshot + revision names⟧ |
+| Durable data after restart / redeploy | Lab 5 check (Issue #25): a saved proposal was still present after a restart (`cpms-00002-s67`) and a redeploy (`cpms-00003-h49`). Final release: not re-checked with a before/after screenshot (SKIPPED). The final deploy changed only the Cloud Run revision (`cpms-00009-2ft` → `cpms-00010-k7t`); the data stays in Cloud SQL `cpms-pg`, the only migration is additive (new table `PeerRating`), and `/api/ready` on the new revision reports `db: connected` (D4 post-deploy check). The video (Part E) shows data saved earlier being read back on `cpms-00010-k7t` |
 | Rollback | Actions → Deploy demo → Run workflow with `image_tag` = full SHA of an earlier release (tested in Lab 5 Ep.8) |
 
 ## D5. Defects, limitations and technical debt
@@ -69,11 +62,11 @@ Deployed URL: `https://cpms-t4xsm3f7aa-as.a.run.app` · version shown by `/api/v
 
 | ID | Severity | Affected behaviour | Found by / when | Fix → re-test version | Status |
 |---|---|---|---|---|---|
-| #36 | Major | Reject with a blank reason was accepted (AC-02-09, BR-04) | UAT Team, Lab 6 round 2 (20 Nov) | `c9c7282` → `463411f` / `cpms-00005-zns`; regression TEST-02-15b | Fixed and deployed; UAT Team confirmation ⟦TO FILL in RT-02⟧ |
+| #36 | Major | Reject with a blank reason was accepted (AC-02-09, BR-04) | UAT Team, Lab 6 round 2 (20 Nov) | `c9c7282` → `463411f` / `cpms-00005-zns`; regression TEST-02-15b | Fixed and deployed; regression test passes on `v3.0-final`; **not re-tested by the UAT Team** (D3.2) |
 | R-04 … R-07 | Major / minor | Sprint 2 review findings: BR-07 at approval, join vs team deletion, grade vs `maxScore` | jaruwan18, PR #59 review | PR #64 (RED → GREEN `PR59-review-red-green.txt`) → `v2.0-sprint2` | Fixed and released |
-| — | — | Open defects in the final release `v3.0-final` | — | — | **None known** (0 failing tests; ⟦update after the final re-test⟧) |
+| — | — | Open defects in the final release `v3.0-final` | — | — | **None known** (0 failing tests; no final independent re-test, D3.2) |
 
-**Blockers:** none for the release (released and deployed 9 Dec). Open item: the UAT Team re-test (D3.2) ⟦TO FILL⟧.
+**Blockers:** none (released and deployed 9 Dec). Not done: final independent UAT re-test (D3.2).
 
 ### D5.2 Known limitations
 
@@ -81,8 +74,8 @@ Deployed URL: `https://cpms-t4xsm3f7aa-as.a.run.app` · version shown by `/api/v
 |---|---|---|
 | #36 residual data: proposal #3 on the deployed database keeps the empty reason saved by the defective build `8e89112` | Display only; new decisions cannot store an empty reason | UAT Team to accept, or correct the row with a one-off script |
 | E2E tests run locally, not in CI | A UI regression is caught only when a developer runs Playwright | see debt TD-01 |
-| NFR-10: PASS local only; reference run on the separate `cpms-perf` service SKIPPED ⟦unless runbook step 7 is done⟧ | Performance on Cloud Run with 50 teams not shown if not done | `server/scripts/seed-perf.js` + `perf-lists.js` from Cloud Shell (runbook step 7) |
-| NFR-07: **FAIL** on the latest person run (9 Nov, 21 min 36 s > 15 min); the 9 Dec scripted run (64 s, PostgreSQL and npm cache already present) measures the commands only and does not replace a person run | The README fix for PostgreSQL (G-06) is in place but its effect on a person is not measured ⟦unless the teammate's rerun is recorded⟧ | teammate repeats the clean-clone run with a stopwatch (runbook step 8) |
+| NFR-10: PASS local only; reference run on the separate `cpms-perf` service SKIPPED (not run) | Performance on Cloud Run with 50 teams not shown if not done | `server/scripts/seed-perf.js` + `perf-lists.js` from Cloud Shell (runbook step 7) |
+| NFR-07: **FAIL** on the latest person run (9 Nov, 21 min 36 s > 15 min); the 9 Dec scripted run (64 s, PostgreSQL and npm cache already present) measures the commands only and does not replace a person run | The README fix for PostgreSQL (G-06) is in place but its effect on a person is not measured (no person rerun was done) | teammate repeats the clean-clone run with a stopwatch (runbook step 8) |
 | Withdraw leaves no audit entry (Lab 7 contract §9) | An instructor cannot see that a team submitted then withdrew | propose an FR-22 extension |
 | The final-documents PR #86 has base `feature/F-08-dashboard`, so CI (which runs on PRs into `sprint-*`) has not run on it | None for the code (docs only), but CI must pass before merge | change the base to `sprint-3` after #85 is merged and wait for CI |
 
@@ -110,9 +103,9 @@ Deployed URL: `https://cpms-t4xsm3f7aa-as.a.run.app` · version shown by `/api/v
 | Tests run, RED → GREEN kept for rule work | Part B §B5 | Yes |
 | PR into the sprint branch reviewed by the other student | most PRs; exceptions disclosed in Part B §B6 (no review, approval before the code was pushed); #84/#85 approved 9 Dec (jaruwan18 from the account Nontok9164, B6); #86 merged without re-review (fixed by #88) | **Partly** (disclosed) |
 | All tests pass on the final commit; required tests enabled | D1 | **Yes** (282 + 13 on `fc65388`, 0 skipped) |
-| Independent acceptance and re-test | D3 | ⟦after UAT Team re-test⟧ |
+| Independent acceptance and re-test | D3 | **Not met for the final release**: Sprint 1 accepted by the UAT Team in Lab 6; no independent re-test of `v3.0-final` (D3.2) |
 | Release PRs into `staging` and `main` reviewed **by the teammate**, tagged, deployed through the pipeline | D4, Part B §B2, §B6: teammate release review for `v1.0-sprint1` and `v2.1-lab7`; `v2.0-sprint2` and `d2-candidate` were approved only by Nontok9164 (outside the team) | **Not met for earlier releases** (disclosed); final release: #89 and #90 approved by jaruwan18 from the account Nontok9164 (B6) |
-| Durable data after restart/redeploy | D4 | ⟦final check⟧ (Lab 5 check passed) |
+| Durable data after restart/redeploy | D4 | **Partly**: Lab 5 restart and redeploy check passed; final before/after check SKIPPED (D4) |
 | Documents and traceability current; incomplete work disclosed | Part C (`traceability.md` v1.0), this section | Yes |
 | Configuration via environment, no secrets in Git or PDF | D7; `.env*` git-ignored, secrets in Secret Manager | Yes |
 
