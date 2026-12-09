@@ -108,7 +108,7 @@ Deployed URL: `https://cpms-t4xsm3f7aa-as.a.run.app` · version shown by `/api/v
 | Every required feature implemented with its domain behaviour | Part A §A1: F-01 … F-09 and the Lab 7 change | ⟦Yes after release of #84/#85⟧ |
 | Contract (design, AC, STS) committed before implementation | contract commits precede RED commits in every chain (Part B §B3–B5) | Yes |
 | Tests run, RED → GREEN kept for rule work | Part B §B5 | Yes |
-| PR into the sprint branch reviewed by the other student | most PRs; exceptions disclosed in Part B §B6 (no review, approval before the code was pushed); #84/#85 ⟦review date⟧ | **Partly** (disclosed) |
+| PR into the sprint branch reviewed by the other student | most PRs; exceptions disclosed in Part B §B6 (no review, approval before the code was pushed); #84/#85 approved 9 Dec (jaruwan18 from the account Nontok9164, B6); #86 merged without re-review (fixed by #88) | **Partly** (disclosed) |
 | All tests pass on the final commit; required tests enabled | D1 | ⟦after final run⟧ |
 | Independent acceptance and re-test | D3 | ⟦after UAT Team re-test⟧ |
 | Release PRs into `staging` and `main` reviewed **by the teammate**, tagged, deployed through the pipeline | D4, Part B §B2, §B6: teammate release review for `v1.0-sprint1` and `v2.1-lab7`; `v2.0-sprint2` and `d2-candidate` were approved only by Nontok9164 (outside the team) | **Not met for earlier releases** (disclosed); final release ⟦after jaruwan18 approves both release PRs⟧ |
