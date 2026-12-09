@@ -1,28 +1,55 @@
 {
-  "repoDir": "C:/Users/Admin/course-project-management",
-  "ref": "docs/final-delivery",
-  "output": "C:/Users/Admin/Documents/CPMS_Final_TH-034_DRAFT.pdf",
-  "team": "TH-034",
-  "date": "⟦13 Dec 2026⟧",
-  "students": [
-    { "name": "น.ส.ทรรศน์วรรณ นามกา", "id": "67070507202", "github": "Film26" },
-    { "name": "น.ส.จารุวรรณ อินคา", "id": "67070507216", "github": "jaruwan18" }
-  ],
-  "theme": "Theme 6 — Course Project Management System (CPMS)",
-  "repository": "https://github.com/Film26/course-project-management",
-  "submittedTag": "⟦v3.0-final⟧",
-  "submittedCommit": "⟦full 40-character commit of the tag⟧",
-  "deployedUrl": "https://cpms-t4xsm3f7aa-as.a.run.app",
-  "deployedVersion": "⟦/api/version = <commit>, Cloud Run revision cpms-000xx, Deploy demo run <id>⟧",
-  "video": "⟦YouTube (unlisted) link⟧ — timestamps in Part E",
-  "screenshotsNote": "written by the named Playwright E2E test after its assertions passed; the same 13 E2E tests pass on candidate 1d19c6b (Part D §D1)",
-  "testIdResults": "docs/final/evidence/test-id-results-1d19c6b.md",
-  "testLogs": [
-    ["docs/final/evidence/server-tests-candidate-1d19c6b.txt", "Server unit + API/DB tests — candidate 1d19c6b"],
-    ["docs/final/evidence/e2e-candidate-1d19c6b.txt", "E2E (Playwright) — candidate 1d19c6b"],
-    ["docs/final/evidence/nfr11-coverage-1d19c6b.txt", "NFR-11 coverage of the rule modules"],
-    ["docs/final/evidence/nfr07-scripted-run.txt", "NFR-07 scripted clean-clone run"],
-    ["docs/sprints/sprint-3/evidence/F-08-perf-local.txt", "NFR-10 local indicative run (TEST-08-06 script)"]
-  ],
-  "postDeploy": ["docs/final/evidence/post-deploy-before-final-f0599f6.txt"]
+    "repoDir":  "C:/Users/Admin/course-project-management",
+    "ref":  "docs/final-evidence",
+    "output":  "C:/Users/Admin/Documents/CPMS_Final_TH-034_DRAFT2.pdf",
+    "team":  "TH-034",
+    "date":  "⟦13 Dec 2026⟧",
+    "students":  [
+                     {
+                         "name":  "น.ส.ทรรศน์วรรณ นามกา",
+                         "id":  "67070507202",
+                         "github":  "Film26"
+                     },
+                     {
+                         "name":  "น.ส.จารุวรรณ อินคา",
+                         "id":  "67070507216",
+                         "github":  "jaruwan18"
+                     }
+                 ],
+    "theme":  "Theme 6 — Course Project Management System (CPMS)",
+    "repository":  "https://github.com/Film26/course-project-management",
+    "submittedTag":  "v3.0-final",
+    "submittedCommit":  "fc653887fdb41bb8b98a116a88328c2de144c185",
+    "deployedUrl":  "https://cpms-t4xsm3f7aa-as.a.run.app",
+    "deployedVersion":  "/api/version = fc653887fdb41bb8b98a116a88328c2de144c185, Cloud Run revision cpms-00010-k7t (Deploy demo run 48349638996, 9 Dec 2026 16:33 UTC)",
+    "video":  "⟦YouTube (unlisted) link⟧ — timestamps in Part E",
+    "screenshotsNote":  "written by the named Playwright E2E test on the tag v3.0-final (fc65388) after its assertions passed (Part D §D1, 13 / 13)",
+    "testIdResults":  "docs/final/evidence/test-id-results-v3.0-final.md",
+    "testLogs":  [
+                     [
+                         "docs/final/evidence/server-tests-final-v3.0-final.txt",
+                         "Server unit + API/DB tests — v3.0-final (fc65388)"
+                     ],
+                     [
+                         "docs/final/evidence/e2e-final-v3.0-final.txt",
+                         "E2E (Playwright) — v3.0-final (fc65388)"
+                     ],
+                     [
+                         "docs/final/evidence/nfr11-coverage-1d19c6b.txt",
+                         "NFR-11 coverage of the rule modules (1d19c6b, same rule-module code as fc65388)"
+                     ],
+                     [
+                         "docs/final/evidence/nfr07-scripted-run.txt",
+                         "NFR-07 scripted clean-clone run (commands only)"
+                     ],
+                     [
+                         "docs/sprints/sprint-3/evidence/F-08-perf-local.txt",
+                         "NFR-10 local indicative run (TEST-08-06 script)"
+                     ]
+                 ],
+    "postDeploy":  [
+                       "docs/final/evidence/post-deploy-final-v3.0-final.txt",
+                       "docs/final/evidence/post-deploy-before-final-f0599f6.txt"
+                   ],
+    "screenshotsDir":  "docs/final/evidence/screenshots-v3.0-final"
 }

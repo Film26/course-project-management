@@ -9,9 +9,9 @@ Values marked ⟦TO FILL⟧ can only be recorded after the final release, the in
 | Server unit + API/DB (local) | `1d19c6b` (candidate) | `npm test` (= `vitest run` in `server/`, database `cpms_test`) | **282** | 0 | 0 | `docs/final/evidence/server-tests-candidate-1d19c6b.txt` (21 files, 9 Dec 2026) |
 | E2E UI journeys (local) | `1d19c6b` | `npx playwright test` (database `cpms_e2e`, API :3100, UI :5174) | **13** | 0 | 0 | `docs/final/evidence/e2e-candidate-1d19c6b.txt` |
 | CI on PR #84 / #85 (`test-and-docker`) | `06dc757` / `1d19c6b` | `ci-docker.yml`: migrate + seed fresh DB, `npm test`, UI build, Docker build, container smoke test | success | — | — | GitHub checks of PR #84, #85 |
-| CI + deploy of the final release | ⟦final commit⟧ | `deploy.yml` (test → build → migrate job → Cloud Run → smoke test) | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦Deploy demo run id⟧ |
-| Server tests on the final commit | ⟦final commit⟧ | `npm test` | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦`evidence/server-tests-final.txt`⟧ |
-| E2E on the final commit | ⟦final commit⟧ | `npx playwright test` | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦`evidence/e2e-final.txt`⟧ |
+| CI + deploy of the final release | `fc65388` (`v3.0-final`) | `deploy.yml` (test → build → migrate job → Cloud Run → smoke test) | **282** (21 files) | 0 | 0 | Deploy demo run 48349638996: `test-and-docker` success, `deploy` success, container and public smoke tests passed |
+| Server tests on the final commit (local) | `fc65388` (`v3.0-final`) | `npm test` | **282** | 0 | 0 | `docs/final/evidence/server-tests-final-v3.0-final.txt` |
+| E2E on the final commit (local) | `fc65388` (`v3.0-final`) | `npx playwright test` | **13** | 0 | 0 | `docs/final/evidence/e2e-final-v3.0-final.txt`; per test ID: `test-id-results-v3.0-final.md` (133 contract IDs PASS, 0 FAIL) |
 
 No test is disabled. `git grep -nE "\.(skip|only|fixme)\(" -- server/tests e2e` finds one conditional skip only: `e2e/proposal.spec.js:111` skips its test if the TEST-02-20 journey did not run first; it did run, so the skip count is 0. The log of TEST-09-06 contains a Prisma error on purpose: the test makes the audit insert fail and asserts that the proposal decision is rolled back and the client gets a 500 without SQL or stack trace.
 
@@ -37,7 +37,7 @@ Independent testers: the Lab 6 UAT Team (Jiraphat Jarernpipattada & Thanaporn Bu
 
 ### D3.2 Final re-test (to be filled by the UAT Team on the deployed final release)
 
-Deployed URL: `https://cpms-t4xsm3f7aa-as.a.run.app` · version shown by `/api/version`: ⟦final commit⟧ · accounts: synthetic seed accounts given through the private course hand-off (no password in this PDF).
+Deployed URL: `https://cpms-t4xsm3f7aa-as.a.run.app` · version shown by `/api/version`: `fc653887fdb41bb8b98a116a88328c2de144c185` (revision `cpms-00010-k7t`) · accounts: synthetic seed accounts given through the private course hand-off (no password in this PDF).
 
 | ID | Journey (steps in `docs/final/uat-retest-sheet.md`) | Expected | Actual | Result | Tester | Date / version |
 |---|---|---|---|---|---|---|
@@ -59,7 +59,7 @@ Deployed URL: `https://cpms-t4xsm3f7aa-as.a.run.app` · version shown by `/api/v
 | Platform | Cloud Run (asia-southeast1), Cloud SQL for PostgreSQL 16 `cpms-pg`, Secret Manager (`cpms-database-url`, `cpms-seed-password`), GitHub → GCP through Workload Identity Federation (no key file) |
 | Migrations in the final release | new: `20261128120000_f07_peer_ratings` (additive table `PeerRating`); F-08 adds no migration |
 | Post-deploy check before the final release | `docs/final/evidence/post-deploy-before-final-f0599f6.txt`: version + ready + 13 / 16 protected routes PASS (401 without session); 3 routes of F-07/F-08 → 404 because they are not deployed yet — expected |
-| Post-deploy check of the final release | ⟦`docs/final/evidence/post-deploy-final.txt`: expected 18 / 18 PASS⟧ |
+| Post-deploy check of the final release | `docs/final/evidence/post-deploy-final-v3.0-final.txt` (9 Dec 16:33 UTC): version `fc65388`, ready (db connected) and 16 / 16 protected routes of F-01 … F-09 → 401: **18 / 18 PASS** |
 | Durable data after restart / redeploy | Lab 5 check (Issue #25): a saved proposal was still present after a restart (`cpms-00002-s67`) and a redeploy (`cpms-00003-h49`). Final check: ⟦record a value created on the previous revision (e.g. Team Alpha's M1 v2 submission, `/api/version` before) and read it back after the final deploy created a new revision — screenshot + revision names⟧ |
 | Rollback | Actions → Deploy demo → Run workflow with `image_tag` = full SHA of an earlier release (tested in Lab 5 Ep.8) |
 
@@ -71,9 +71,9 @@ Deployed URL: `https://cpms-t4xsm3f7aa-as.a.run.app` · version shown by `/api/v
 |---|---|---|---|---|---|
 | #36 | Major | Reject with a blank reason was accepted (AC-02-09, BR-04) | UAT Team, Lab 6 round 2 (20 Nov) | `c9c7282` → `463411f` / `cpms-00005-zns`; regression TEST-02-15b | Fixed and deployed; UAT Team confirmation ⟦TO FILL in RT-02⟧ |
 | R-04 … R-07 | Major / minor | Sprint 2 review findings: BR-07 at approval, join vs team deletion, grade vs `maxScore` | jaruwan18, PR #59 review | PR #64 (RED → GREEN `PR59-review-red-green.txt`) → `v2.0-sprint2` | Fixed and released |
-| — | — | Open defects in the final candidate | — | — | **None known** (0 failing tests; ⟦update after the final re-test⟧) |
+| — | — | Open defects in the final release `v3.0-final` | — | — | **None known** (0 failing tests; ⟦update after the final re-test⟧) |
 
-**Blockers:** ⟦none / list⟧. The final release is blocked until PR #84 and #85 are reviewed by the teammate (team DoD item 3).
+**Blockers:** none for the release (released and deployed 9 Dec). Open item: the UAT Team re-test (D3.2) ⟦TO FILL⟧.
 
 ### D5.2 Known limitations
 
@@ -105,13 +105,13 @@ Deployed URL: `https://cpms-t4xsm3f7aa-as.a.run.app` · version shown by `/api/v
 
 | DoD item (`docs/sprints/plan.md` §6 + brief) | Evidence | Met? |
 |---|---|---|
-| Every required feature implemented with its domain behaviour | Part A §A1: F-01 … F-09 and the Lab 7 change | ⟦Yes after release of #84/#85⟧ |
+| Every required feature implemented with its domain behaviour | Part A §A1: F-01 … F-09 and the Lab 7 change | **Yes** (`v3.0-final`) |
 | Contract (design, AC, STS) committed before implementation | contract commits precede RED commits in every chain (Part B §B3–B5) | Yes |
 | Tests run, RED → GREEN kept for rule work | Part B §B5 | Yes |
 | PR into the sprint branch reviewed by the other student | most PRs; exceptions disclosed in Part B §B6 (no review, approval before the code was pushed); #84/#85 approved 9 Dec (jaruwan18 from the account Nontok9164, B6); #86 merged without re-review (fixed by #88) | **Partly** (disclosed) |
-| All tests pass on the final commit; required tests enabled | D1 | ⟦after final run⟧ |
+| All tests pass on the final commit; required tests enabled | D1 | **Yes** (282 + 13 on `fc65388`, 0 skipped) |
 | Independent acceptance and re-test | D3 | ⟦after UAT Team re-test⟧ |
-| Release PRs into `staging` and `main` reviewed **by the teammate**, tagged, deployed through the pipeline | D4, Part B §B2, §B6: teammate release review for `v1.0-sprint1` and `v2.1-lab7`; `v2.0-sprint2` and `d2-candidate` were approved only by Nontok9164 (outside the team) | **Not met for earlier releases** (disclosed); final release ⟦after jaruwan18 approves both release PRs⟧ |
+| Release PRs into `staging` and `main` reviewed **by the teammate**, tagged, deployed through the pipeline | D4, Part B §B2, §B6: teammate release review for `v1.0-sprint1` and `v2.1-lab7`; `v2.0-sprint2` and `d2-candidate` were approved only by Nontok9164 (outside the team) | **Not met for earlier releases** (disclosed); final release: #89 and #90 approved by jaruwan18 from the account Nontok9164 (B6) |
 | Durable data after restart/redeploy | D4 | ⟦final check⟧ (Lab 5 check passed) |
 | Documents and traceability current; incomplete work disclosed | Part C (`traceability.md` v1.0), this section | Yes |
 | Configuration via environment, no secrets in Git or PDF | D7; `.env*` git-ignored, secrets in Secret Manager | Yes |

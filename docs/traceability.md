@@ -36,68 +36,68 @@ Test files: `server/tests/auth.unit.test.js` (A-U), `server/tests/auth.api.test.
 
 **This section is the final status. §1–§4 below keep the sprint-by-sprint history and their status columns are as of v0.9.**
 
-Result words: **PASS** = every listed test ran and passed (or the measurement met its target) · **FAIL** · **SKIPPED** = the check was not run (the row says which part and why). Every row has one of these words and the commit it applies to; a row with several parts gives one word per part. *Candidate* = `1d19c6b` (F-07 + F-08 on top of `main` `f0599f6`), 9 Dec 2026: server 282 passed / 0 failed / 0 skipped, E2E 13 / 0 / 0; per-ID results in `docs/final/evidence/test-id-results-1d19c6b.md` (133 contract test IDs PASS, 0 FAIL; TEST-08-06 is the NFR-10 script). *Final* = the tagged release, filled after the run on that commit.
+Result words: **PASS** = every listed test ran and passed (or the measurement met its target) · **FAIL** · **SKIPPED** = the check was not run (the row says which part and why). Every row has one of these words and the commit it applies to; a row with several parts gives one word per part. *Candidate* = `1d19c6b` (F-07 + F-08 on top of `main` `f0599f6`), 9 Dec 2026: server 282 passed / 0 failed / 0 skipped, E2E 13 / 0 / 0; per-ID results in `docs/final/evidence/test-id-results-1d19c6b.md` (133 contract test IDs PASS, 0 FAIL; TEST-08-06 is the NFR-10 script). *Final* = tag `v3.0-final` = `fc65388` (application code identical to `1d19c6b`), 9 Dec 2026: server 282 / 0 / 0, E2E 13 / 0 / 0, CI run 48349638996, post-deploy check 18 / 18 (`docs/final/evidence/*-v3.0-final.*`).
 
 ### 0.1 Functional requirements
 
-| Req | Feature / sprint | AC | Executed tests (file prefix) | Candidate `1d19c6b` | Final ⟦v3.0-final⟧ |
+| Req | Feature / sprint | AC | Executed tests (file prefix) | Candidate `1d19c6b` | Final `v3.0-final` (`fc65388`) |
 |---|---|---|---|---|---|
-| FR-01 | F-01 / S1 | AC-01-01 … 01-03, 01-10 | TEST-01-04 … 01-06 (auth.api), TEST-01-13 (e2e/auth) | PASS | ⟦⟧ |
-| FR-02 | F-01 / S1 | AC-01-06, 01-10 | TEST-01-10, TEST-01-13 | PASS | ⟦⟧ |
-| FR-03 | F-01 / S1 | AC-01-04, 01-11 | TEST-01-07, TEST-01-14 | PASS | ⟦⟧ |
-| FR-04 | F-01 / S1 | AC-01-08, 01-10 | TEST-01-12, TEST-01-13 | PASS | ⟦⟧ |
-| FR-05 | F-02 / S1, Lab 7 | AC-02-01, 02-03, 02-04, 02-14, 02-15, 02-18 | TEST-02-04, 02-05, 02-09, 02-10, 02-20, 02-21, 02-24 | PASS | ⟦⟧ |
-| FR-06 | F-02 / S1 (+ BR-07 in S2) | AC-02-05, 02-14, 02-15, 02-18; AC-03-09 | TEST-02-02, 02-11, 02-20, 02-21, 02-22, 02-24; TEST-03-13 | PASS | ⟦⟧ |
-| FR-07 | F-02 / S1 | AC-02-13, 02-14 | TEST-02-19, 02-20 | PASS | ⟦⟧ |
-| FR-08 | F-02 / S1, Lab 7 | AC-02-08, 02-09, 02-14, 02-19 | TEST-02-14, 02-15, 02-15b (#36), 02-20, 02-25 | PASS | ⟦⟧ |
-| FR-09 | F-02 / S1 | AC-02-13, 02-14 | TEST-02-19, 02-20 | PASS | ⟦⟧ |
-| FR-10 | F-03 / S2 | AC-03-01, 03-02, 03-12, 03-13 | TEST-03-01, 03-02, 03-05, 03-06, 03-16, 03-17 (e2e/teams) | PASS | ⟦⟧ |
-| FR-11 | F-03 / S2 | AC-03-03, 03-06 | TEST-03-01, 03-07, 03-10 | PASS | ⟦⟧ |
-| FR-12 | F-03 / S2 | AC-03-07 | TEST-03-11, 03-17 | PASS | ⟦⟧ |
-| FR-13 | F-04 / S2 | AC-04-01, 04-02, 04-04, 04-05, 04-09 | TEST-04-01, 04-03, 04-04, 04-07, 04-08, 04-12, 04-14, 04-14b | PASS | ⟦⟧ |
-| FR-14 | F-04, F-05 / S2 | AC-04-06, AC-05-07 | TEST-04-09, 04-09b, 05-04, 05-11 | PASS | ⟦⟧ |
-| FR-15 | F-05 / S2 | AC-05-01, 05-02, 05-11 | TEST-05-01, 05-05, 05-06, 05-15 (e2e/submissions) | PASS | ⟦⟧ |
-| FR-16 | F-05 / S2 | AC-05-04, 05-07 | TEST-05-02, 05-04, 05-08, 05-11 | PASS | ⟦⟧ |
-| FR-17 | F-06 / S2 | AC-06-01, 06-03, 06-04 | TEST-06-02, 06-04, 06-06, 06-07, 06-07b | PASS | ⟦⟧ |
-| FR-18 | F-06 / S2 | AC-06-05, 06-07 | TEST-06-03, 06-08, 06-10, 06-12 (e2e/grades) | PASS | ⟦⟧ |
-| FR-19 | F-07 / S3 | AC-07-01, 07-02, 07-09 | TEST-07-01, 07-03, 07-04, 07-10 (e2e/peer) | PASS | ⟦⟧ |
-| FR-20 | F-07 / S3 | AC-07-07 | TEST-07-02, 07-08, 07-10 | PASS | ⟦⟧ |
-| FR-21 | F-08 / S3 | AC-08-01 … 08-04, 08-07 | TEST-08-01 … 08-05, 08-07 (e2e/dashboard) | PASS | ⟦⟧ |
-| FR-22 | F-09 / S3 | AC-09-01 … 09-10 | TEST-09-01 … 09-12, 09-10b | PASS | ⟦⟧ |
+| FR-01 | F-01 / S1 | AC-01-01 … 01-03, 01-10 | TEST-01-04 … 01-06 (auth.api), TEST-01-13 (e2e/auth) | PASS | PASS `fc65388` |
+| FR-02 | F-01 / S1 | AC-01-06, 01-10 | TEST-01-10, TEST-01-13 | PASS | PASS `fc65388` |
+| FR-03 | F-01 / S1 | AC-01-04, 01-11 | TEST-01-07, TEST-01-14 | PASS | PASS `fc65388` |
+| FR-04 | F-01 / S1 | AC-01-08, 01-10 | TEST-01-12, TEST-01-13 | PASS | PASS `fc65388` |
+| FR-05 | F-02 / S1, Lab 7 | AC-02-01, 02-03, 02-04, 02-14, 02-15, 02-18 | TEST-02-04, 02-05, 02-09, 02-10, 02-20, 02-21, 02-24 | PASS | PASS `fc65388` |
+| FR-06 | F-02 / S1 (+ BR-07 in S2) | AC-02-05, 02-14, 02-15, 02-18; AC-03-09 | TEST-02-02, 02-11, 02-20, 02-21, 02-22, 02-24; TEST-03-13 | PASS | PASS `fc65388` |
+| FR-07 | F-02 / S1 | AC-02-13, 02-14 | TEST-02-19, 02-20 | PASS | PASS `fc65388` |
+| FR-08 | F-02 / S1, Lab 7 | AC-02-08, 02-09, 02-14, 02-19 | TEST-02-14, 02-15, 02-15b (#36), 02-20, 02-25 | PASS | PASS `fc65388` |
+| FR-09 | F-02 / S1 | AC-02-13, 02-14 | TEST-02-19, 02-20 | PASS | PASS `fc65388` |
+| FR-10 | F-03 / S2 | AC-03-01, 03-02, 03-12, 03-13 | TEST-03-01, 03-02, 03-05, 03-06, 03-16, 03-17 (e2e/teams) | PASS | PASS `fc65388` |
+| FR-11 | F-03 / S2 | AC-03-03, 03-06 | TEST-03-01, 03-07, 03-10 | PASS | PASS `fc65388` |
+| FR-12 | F-03 / S2 | AC-03-07 | TEST-03-11, 03-17 | PASS | PASS `fc65388` |
+| FR-13 | F-04 / S2 | AC-04-01, 04-02, 04-04, 04-05, 04-09 | TEST-04-01, 04-03, 04-04, 04-07, 04-08, 04-12, 04-14, 04-14b | PASS | PASS `fc65388` |
+| FR-14 | F-04, F-05 / S2 | AC-04-06, AC-05-07 | TEST-04-09, 04-09b, 05-04, 05-11 | PASS | PASS `fc65388` |
+| FR-15 | F-05 / S2 | AC-05-01, 05-02, 05-11 | TEST-05-01, 05-05, 05-06, 05-15 (e2e/submissions) | PASS | PASS `fc65388` |
+| FR-16 | F-05 / S2 | AC-05-04, 05-07 | TEST-05-02, 05-04, 05-08, 05-11 | PASS | PASS `fc65388` |
+| FR-17 | F-06 / S2 | AC-06-01, 06-03, 06-04 | TEST-06-02, 06-04, 06-06, 06-07, 06-07b | PASS | PASS `fc65388` |
+| FR-18 | F-06 / S2 | AC-06-05, 06-07 | TEST-06-03, 06-08, 06-10, 06-12 (e2e/grades) | PASS | PASS `fc65388` |
+| FR-19 | F-07 / S3 | AC-07-01, 07-02, 07-09 | TEST-07-01, 07-03, 07-04, 07-10 (e2e/peer) | PASS | PASS `fc65388` |
+| FR-20 | F-07 / S3 | AC-07-07 | TEST-07-02, 07-08, 07-10 | PASS | PASS `fc65388` |
+| FR-21 | F-08 / S3 | AC-08-01 … 08-04, 08-07 | TEST-08-01 … 08-05, 08-07 (e2e/dashboard) | PASS | PASS `fc65388` |
+| FR-22 | F-09 / S3 | AC-09-01 … 09-10 | TEST-09-01 … 09-12, 09-10b | PASS | PASS `fc65388` |
 
 ### 0.2 Business rules
 
-| Req | Feature / sprint | AC | Executed tests | Candidate `1d19c6b` | Final ⟦v3.0-final⟧ |
+| Req | Feature / sprint | AC | Executed tests | Candidate `1d19c6b` | Final `v3.0-final` (`fc65388`) |
 |---|---|---|---|---|---|
-| BR-01 | F-02 / S1 | AC-02-02 | TEST-02-03, 02-06, 02-07, 02-08 (5 concurrent creates → 1 row) | PASS (enforced by row lock, not a DB constraint: debt TD-03) | ⟦⟧ |
-| BR-02 | F-02 / S1 | AC-02-05, 02-06 | TEST-02-02 (boundary), 02-11, 02-12 | PASS | ⟦⟧ |
-| BR-03 | F-02 / S1, changed in Lab 7 | AC-02-04, 02-07, 02-15 … 02-19 | TEST-02-01 (all pairs), 02-10, 02-13, 02-21 … 02-25 | PASS | ⟦⟧ |
-| BR-04 | F-02 / S1 | AC-02-09 | TEST-02-04 (500/501), 02-15, 02-15b | PASS | ⟦⟧ |
-| BR-05 | F-02 / S1 | AC-02-10, 02-11, 02-17 | TEST-02-16, 02-17, 02-20, 02-23 | PASS | ⟦⟧ |
-| BR-06 | F-03 / S2 | AC-03-04 | TEST-03-08 (incl. concurrency) | PASS | ⟦⟧ |
-| BR-07 | F-03 / S2 | AC-03-05, 03-09 | TEST-03-03, 03-09, 03-13 | PASS | ⟦⟧ |
-| BR-08 | F-03 / S2 | AC-03-08 | TEST-03-04, 03-12 | PASS | ⟦⟧ |
-| BR-09 | F-04 / S2 | AC-04-03 | TEST-04-02 (100/101), 04-05, 04-06, 04-13 | PASS | ⟦⟧ |
-| BR-10 | F-05 / S2 | AC-05-03 | TEST-05-07 | PASS | ⟦⟧ |
-| BR-11 | F-05 / S2 | AC-05-04 … 05-06 | TEST-05-02 (boundary), 05-03, 05-09, 05-10 | PASS | ⟦⟧ |
-| BR-12 | F-06 / S2 | AC-06-02, 06-05, 06-06, 06-10 | TEST-06-01, 06-03, 06-05, 06-08, 06-09, 06-13a … c | PASS | ⟦⟧ |
-| BR-13 | F-07 / S3 | AC-07-03 … 07-06 | TEST-07-05, 07-06 (incl. race), 07-07 | PASS | ⟦⟧ |
+| BR-01 | F-02 / S1 | AC-02-02 | TEST-02-03, 02-06, 02-07, 02-08 (5 concurrent creates → 1 row) | PASS (enforced by row lock, not a DB constraint: debt TD-03) | PASS `fc65388` |
+| BR-02 | F-02 / S1 | AC-02-05, 02-06 | TEST-02-02 (boundary), 02-11, 02-12 | PASS | PASS `fc65388` |
+| BR-03 | F-02 / S1, changed in Lab 7 | AC-02-04, 02-07, 02-15 … 02-19 | TEST-02-01 (all pairs), 02-10, 02-13, 02-21 … 02-25 | PASS | PASS `fc65388` |
+| BR-04 | F-02 / S1 | AC-02-09 | TEST-02-04 (500/501), 02-15, 02-15b | PASS | PASS `fc65388` |
+| BR-05 | F-02 / S1 | AC-02-10, 02-11, 02-17 | TEST-02-16, 02-17, 02-20, 02-23 | PASS | PASS `fc65388` |
+| BR-06 | F-03 / S2 | AC-03-04 | TEST-03-08 (incl. concurrency) | PASS | PASS `fc65388` |
+| BR-07 | F-03 / S2 | AC-03-05, 03-09 | TEST-03-03, 03-09, 03-13 | PASS | PASS `fc65388` |
+| BR-08 | F-03 / S2 | AC-03-08 | TEST-03-04, 03-12 | PASS | PASS `fc65388` |
+| BR-09 | F-04 / S2 | AC-04-03 | TEST-04-02 (100/101), 04-05, 04-06, 04-13 | PASS | PASS `fc65388` |
+| BR-10 | F-05 / S2 | AC-05-03 | TEST-05-07 | PASS | PASS `fc65388` |
+| BR-11 | F-05 / S2 | AC-05-04 … 05-06 | TEST-05-02 (boundary), 05-03, 05-09, 05-10 | PASS | PASS `fc65388` |
+| BR-12 | F-06 / S2 | AC-06-02, 06-05, 06-06, 06-10 | TEST-06-01, 06-03, 06-05, 06-08, 06-09, 06-13a … c | PASS | PASS `fc65388` |
+| BR-13 | F-07 / S3 | AC-07-03 … 07-06 | TEST-07-05, 07-06 (incl. race), 07-07 | PASS | PASS `fc65388` |
 
 ### 0.3 Non-functional requirements (measured against their targets)
 
-| Req | Target | Verification | Candidate `1d19c6b` | Final ⟦v3.0-final⟧ |
+| Req | Target | Verification | Candidate `1d19c6b` | Final `v3.0-final` (`fc65388`) |
 |---|---|---|---|---|
-| NFR-01 | bcrypt only; no password/hash in any response | TEST-01-02, 01-03, 01-04, 01-12 | PASS | ⟦⟧ |
-| NFR-02 | no session → 401, no data, on every protected endpoint | 401 API tests in every feature file (e.g. TEST-01-08, 02-18, 07-09, 08-05); deployed check `docs/final/evidence/post-deploy-before-final-f0599f6.txt` on `f0599f6`: version + ready + 13 / 16 protected routes PASS (401); 3 routes of F-07/F-08 → 404 (not deployed yet) | PASS — tests `1d19c6b`; deployed: PASS for the 13 deployed routes (`f0599f6`), F-07/F-08 routes checked after release | ⟦18 / 18⟧ |
-| NFR-03 | role + ownership in the backend → 403, no data | 403 API tests in every feature (e.g. TEST-01-11, 02-16, 02-17, 03-14, 07-09, 08-05); UI 403 TEST-02-20 | PASS | ⟦⟧ |
-| NFR-04 | session expires after 8 h; logout revokes | TEST-01-01 (boundary), 01-09, 01-10 | PASS | ⟦⟧ |
-| NFR-05 | one error shape; 5xx without stack/SQL | error shapes in all API tests; forced 500 TEST-09-06 | PASS | ⟦⟧ |
-| NFR-06 | no partial data after a rejected request | DB state asserted after negative tests; rollback TEST-09-06 | PASS | ⟦⟧ |
-| NFR-07 | clean clone → `.env` → migrate → seed → test in ≤ 15 min following the README | 9 Nov person run 21 min 36 s (not met); 9 Dec scripted run of the same commands 64 s (`docs/final/evidence/nfr07-scripted-run.txt`) — measures commands, not a person reading | **FAIL** — latest person run 9 Nov 2026 on `bb734b0` (21 min 36 s > 15 min); the 64 s scripted run does not replace a person run. Rerun by 67070507216 on `v3.0-final` pending ⟦TO FILL⟧ | ⟦⟧ |
-| NFR-08 | config by env vars; no secrets in Git/client; one container | `deploy.test.js` (5), CI Docker build + container smoke test, Secret Manager (deployment.md) | PASS | ⟦⟧ |
-| NFR-09 | loading / empty / error states; field messages | validation and error messages asserted in E2E (TEST-01-13, 02-20, 07-10 "Choose a score from 1 to 5", …); empty states asserted in TEST-08-07 (Team Beta "No proposal", M1 "Not submitted"); loading states implemented but not asserted | field/error messages: **PASS** (`1d19c6b`) · empty state: **PASS** (TEST-08-07, `1d19c6b`) · loading state: **SKIPPED** (not automated) | ⟦⟧ |
-| NFR-10 | roster, proposal list, dashboard p95 < 500 ms at 50 teams × 3 students on the reference deployment | TEST-08-06 script; local indicative run p95 45.7 / 44.0 / 43.6 ms, 200 requests, 0 errors (`F-08-perf-local.txt`); TEST-08-04 fixed 6 queries for 2 and 20 teams | **PASS local only** (`1d19c6b` + WIP, 28 Nov); reference deployment `cpms-perf`: **SKIPPED** until runbook step 7 is done ⟦TO FILL⟧ | ⟦⟧ |
-| NFR-11 | ≥ 80 % line coverage of the rule modules; every AC has a test | 8 rule modules 100 % lines, 97.54 % branches (`docs/final/evidence/nfr11-coverage-1d19c6b.txt`); 133 contract test IDs executed and PASS | PASS | ⟦⟧ |
+| NFR-01 | bcrypt only; no password/hash in any response | TEST-01-02, 01-03, 01-04, 01-12 | PASS | PASS `fc65388` |
+| NFR-02 | no session → 401, no data, on every protected endpoint | 401 API tests in every feature file (e.g. TEST-01-08, 02-18, 07-09, 08-05); deployed check `docs/final/evidence/post-deploy-before-final-f0599f6.txt` on `f0599f6`: version + ready + 13 / 16 protected routes PASS (401); 3 routes of F-07/F-08 → 404 (not deployed yet) | PASS — tests `1d19c6b`; deployed: PASS for the 13 deployed routes (`f0599f6`), F-07/F-08 routes checked after release | PASS — tests and deployed check 18 / 18 on `fc65388` (`cpms-00010-k7t`) |
+| NFR-03 | role + ownership in the backend → 403, no data | 403 API tests in every feature (e.g. TEST-01-11, 02-16, 02-17, 03-14, 07-09, 08-05); UI 403 TEST-02-20 | PASS | PASS `fc65388` |
+| NFR-04 | session expires after 8 h; logout revokes | TEST-01-01 (boundary), 01-09, 01-10 | PASS | PASS `fc65388` |
+| NFR-05 | one error shape; 5xx without stack/SQL | error shapes in all API tests; forced 500 TEST-09-06 | PASS | PASS `fc65388` |
+| NFR-06 | no partial data after a rejected request | DB state asserted after negative tests; rollback TEST-09-06 | PASS | PASS `fc65388` |
+| NFR-07 | clean clone → `.env` → migrate → seed → test in ≤ 15 min following the README | 9 Nov person run 21 min 36 s (not met); 9 Dec scripted run of the same commands 64 s (`docs/final/evidence/nfr07-scripted-run.txt`) — measures commands, not a person reading | **FAIL** — latest person run 9 Nov 2026 on `bb734b0` (21 min 36 s > 15 min); the 64 s scripted run does not replace a person run. Rerun by 67070507216 on `v3.0-final` pending ⟦TO FILL⟧ | FAIL (latest person run 9 Nov) — person rerun on `v3.0-final` ⟦TO FILL⟧ |
+| NFR-08 | config by env vars; no secrets in Git/client; one container | `deploy.test.js` (5), CI Docker build + container smoke test, Secret Manager (deployment.md) | PASS | PASS `fc65388` |
+| NFR-09 | loading / empty / error states; field messages | validation and error messages asserted in E2E (TEST-01-13, 02-20, 07-10 "Choose a score from 1 to 5", …); empty states asserted in TEST-08-07 (Team Beta "No proposal", M1 "Not submitted"); loading states implemented but not asserted | field/error messages: **PASS** (`1d19c6b`) · empty state: **PASS** (TEST-08-07, `1d19c6b`) · loading state: **SKIPPED** (not automated) | messages PASS · empty PASS · loading SKIPPED (`fc65388`) |
+| NFR-10 | roster, proposal list, dashboard p95 < 500 ms at 50 teams × 3 students on the reference deployment | TEST-08-06 script; local indicative run p95 45.7 / 44.0 / 43.6 ms, 200 requests, 0 errors (`F-08-perf-local.txt`); TEST-08-04 fixed 6 queries for 2 and 20 teams | **PASS local only** (`1d19c6b` + WIP, 28 Nov); reference deployment `cpms-perf`: **SKIPPED** until runbook step 7 is done ⟦TO FILL⟧ | PASS local only (code unchanged since the run); reference deployment SKIPPED ⟦unless step 7 is done⟧ |
+| NFR-11 | ≥ 80 % line coverage of the rule modules; every AC has a test | 8 rule modules 100 % lines, 97.54 % branches (`docs/final/evidence/nfr11-coverage-1d19c6b.txt`); 133 contract test IDs executed and PASS | PASS | PASS — 133 contract test IDs on `fc65388`; coverage measured on `1d19c6b` (same rule-module code) |
 
 ### 0.4 Approved changes in the final scope
 C-01 … C-15 and D-08 (`docs/deliverable2/change-register.md` §3), the #36 fix (TEST-02-15b), the PR #59 review fixes (R-04 … R-07), and the Lab 7 change (Issue #74, F-02 v1.7, AC-02-15 … 02-19). No requirement was deleted. The planned Sprint 3 hardening (login rate limit, session cleanup, DB guard for BR-01) was not done and is recorded as technical debt in Final Part D §5.3.

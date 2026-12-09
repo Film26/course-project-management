@@ -4,8 +4,8 @@
 |---|---|
 | Team | TH-034 · 67070507202 (Film26) · 67070507216 (jaruwan18) |
 | Product | Course Project Management System (CPMS), Theme 6 |
-| Assessed release | ⟦TO FILL after release: tag `v3.0-final`, commit, Cloud Run revision⟧ |
-| Candidate verified so far | `1d19c6b` (F-07 + F-08 on top of `main` `f0599f6` + Lab 7): server 282 / 0 / 0, E2E 13 / 0 / 0 (local, 9 Dec 2026), see Part D §1 |
+| Assessed release | tag `v3.0-final` = `fc65388` (`fc653887fdb41bb8b98a116a88328c2de144c185`), PR #90 `staging` → `main` merged 9 Dec 2026 16:29 UTC, Deploy demo run 48349638996, Cloud Run revision `cpms-00010-k7t` |
+| Final verification | on `v3.0-final`: server 282 / 0 / 0, E2E 13 / 0 / 0, CI 282 passed, post-deploy check 18 / 18 PASS (Part D §D1, §D4). Application code identical to the candidate `1d19c6b` (`git diff 1d19c6b fc65388 -- server client e2e` is empty) |
 
 Status words (same as `docs/traceability.md` v1.0): **Done** = merged into `main`, released, deployed and verified by automated tests on the final commit · **Implemented, release pending** = code and tests on a branch, tests pass, not yet on `main` · **Incomplete** = part of the agreed behaviour is missing (the row says which part).
 
@@ -20,8 +20,8 @@ Status words (same as `docs/traceability.md` v1.0): **Done** = merged into `main
 | F-04 Course milestones | FR-13, FR-14, BR-09 | 2 | `sprint-2/F-04-milestones.md` v1.5 | PR #48 → #67 → #69 | **Done** | TEST-04-01 … 04-14b |
 | F-05 Deliverable submission | FR-14 … FR-16, BR-10, BR-11 | 2 | `sprint-2/F-05-submissions.md` v1.3 | PR #57 → #67 → #69 | **Done** | TEST-05-01 … 05-15 |
 | F-06 Grading & feedback | FR-17, FR-18, BR-12 | 2 | `sprint-2/F-06-grading.md` v1.4 | PR #47 → #67 → #69 | **Done** | TEST-06-01 … 06-13 |
-| F-07 Peer evaluation | FR-19, FR-20, BR-13 | 3 | `sprint-3/F-07-peer-eval.md` v1.1 | PR #84 ⟦TO FILL: merged / release PRs⟧ | ⟦**Implemented, release pending** → change to **Done** after release⟧ | TEST-07-01 … 07-10 |
-| F-08 Course dashboard | FR-21, NFR-10 | 3 | `sprint-3/F-08-dashboard.md` v1.2 | PR #85 ⟦TO FILL⟧ | ⟦**Implemented, release pending** → **Done** after release⟧; NFR-10 reference run on the deployment ⟦TO FILL⟧ | TEST-08-01 … 08-07 |
+| F-07 Peer evaluation | FR-19, FR-20, BR-13 | 3 | `sprint-3/F-07-peer-eval.md` v1.1 | PR #84 → #89 → #90 (`v3.0-final`) | **Done** | TEST-07-01 … 07-10 |
+| F-08 Course dashboard | FR-21, NFR-10 | 3 | `sprint-3/F-08-dashboard.md` v1.2 | PR #85 → #89 → #90 (`v3.0-final`) | **Done**; NFR-10: PASS local only, reference deployment SKIPPED (Part C §0.3) | TEST-08-01 … 08-07 |
 | F-09 Audit log | FR-22 | 3 | `sprint-3/F-09-audit.md` v1.2 | PR #52, #62 → #70 → #71 (`d2-candidate`) | **Done** | TEST-09-01 … 09-12 |
 
 Coverage: FR-01 … FR-22 (22), BR-01 … BR-13 (13) and NFR-01 … NFR-11 (11) each have one row in the final matrix (Part C, `docs/traceability.md` v1.0). No requirement was removed. Planned hardening that was **not** done (login rate limit, expired-session cleanup, DB-level guard for BR-01) is listed as technical debt or limitation in Part D §5, not as completed work.
