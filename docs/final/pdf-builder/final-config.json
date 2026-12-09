@@ -1,7 +1,7 @@
 {
     "repoDir":  "C:/Users/Admin/course-project-management",
     "ref":  "docs/final-evidence",
-    "output":  "C:/Users/Admin/Documents/CPMS_Final_TH-034.pdf",
+    "output":  "C:/Users/Admin/Documents/CPMS_Final_TH-034_no-appendix.pdf",
     "team":  "TH-034",
     "date":  "13 Dec 2026 (final release v3.0-final: 9 Dec 2026)",
     "students":  [
@@ -51,5 +51,6 @@
                        "docs/final/evidence/post-deploy-final-v3.0-final.txt",
                        "docs/final/evidence/post-deploy-before-final-f0599f6.txt"
                    ],
+    "appendices":  false,
     "screenshotsDir":  "docs/final/evidence/screenshots-v3.0-final"
 }

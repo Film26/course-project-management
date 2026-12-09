@@ -107,7 +107,7 @@ const sections = [
     html: () => ['sprint-1/F-01-auth', 'sprint-1/F-02-proposal', 'sprint-2/F-03-teams', 'sprint-2/F-04-milestones', 'sprint-2/F-05-submissions', 'sprint-2/F-06-grading', 'sprint-3/F-07-peer-eval', 'sprint-3/F-08-dashboard', 'sprint-3/F-09-audit'].map((c) => md(`docs/sprints/${c}.md`)).join('') +
       md('docs/labs/lab07/change-impact.md') + md('docs/deliverable2/change-register.md') },
   { id: 'App. D', title: 'Appendix D — README (setup, run, test, deploy)', items: 'README.md', html: () => md('README.md') },
-];
+].filter((s) => cfg.appendices !== false || !s.id.startsWith('App.'));
 
 const css = `
 @page { size: A4; margin: 16mm 14mm 18mm 14mm; }
