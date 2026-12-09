@@ -1,0 +1,16 @@
+﻿# NFR-07 scripted rerun (C:\...\scratchpad\nfr07.ps1, run by Claude Code for Film26). Machine: developer laptop, Windows 11,
+# PostgreSQL 17 already installed and running, npm cache warm. Measures the README commands only, not a person reading the README.
+# Steps: git clone --branch feature/F-08-dashboard; server/.env and .env.test from .env.example (new databases cpms_n7_dev / cpms_n7_test);
+# npm ci; npm run db:migrate; npm run db:seed; npm test. "NativeCommandError" lines are PowerShell wrapping stderr, not failures (exit=0).
+# NFR-07 rerun 2026-12-09T11:06:59.6905701+07:00  ref=feature/F-08-dashboard
+STEP clone exit=0 seconds=3
+commit 1d19c6bd2f50022ad9058c6593f7c2feb40d984a
+STEP env files (from .env.example, new databases cpms_n7_dev / cpms_n7_test) exit=0 seconds=0
+STEP npm ci exit=0 seconds=15
+STEP npm run db:migrate exit=0 seconds=5
+STEP npm run db:seed exit=0 seconds=3
+ Test Files  21 passed (21)
+      Tests  282 passed (282)
+   Duration  35.88s (transform 560ms, setup 172ms, collect 4.90s, tests 20.25s, environment 4ms, prepare 2.15s)
+STEP npm test exit=0 seconds=38
+TOTAL seconds=64 (1 min 4 s); target <= 900 s

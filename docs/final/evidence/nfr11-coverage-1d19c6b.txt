@@ -1,0 +1,30 @@
+﻿# NFR-11 coverage of the domain-rule modules — commit 1d19c6b (candidate), 9 Dec 2026
+# Command (server/): npx vitest run --coverage --coverage.provider=v8 --coverage.reporter=text --coverage.include=src/**/rules.js
+# @vitest/coverage-v8 3.2.7 installed with --no-save for this measurement (not yet a project dependency; see debt).
+stderr | tests/audit.api.test.js > recording proposal decisions (A1) > TEST-09-06 if the audit entry cannot be written, the decision is rolled back (AC-09-04, L1)
+stdout | tests/dashboard.api.test.js > dashboard — GET /api/courses/:courseId/dashboard (FR-21) > TEST-08-04 the response uses a fixed number of queries, for 2 teams and for 20 teams (D4, NFR-10)
+stdout | tests/dashboard.api.test.js > dashboard — GET /api/courses/:courseId/dashboard (FR-21) > TEST-08-04 the response uses a fixed number of queries, for 2 teams and for 20 teams (D4, NFR-10)
+ Test Files  21 passed (21)
+      Tests  282 passed (282)
+   Duration  42.27s (transform 355ms, setup 272ms, collect 6.41s, tests 21.78s, environment 5ms, prepare 3.76s)
+-------------|---------|----------|---------|---------|-------------------
+File         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------|---------|----------|---------|---------|-------------------
+All files    |     100 |    97.54 |     100 |     100 |                   
+ audit       |     100 |    95.45 |     100 |     100 |                   
+  rules.js   |     100 |    95.45 |     100 |     100 | 20                
+ dashboard   |     100 |    96.87 |     100 |     100 |                   
+  rules.js   |     100 |    96.87 |     100 |     100 | 5                 
+ grades      |     100 |    96.77 |     100 |     100 |                   
+  rules.js   |     100 |    96.77 |     100 |     100 | 7                 
+ milestones  |     100 |    98.21 |     100 |     100 |                   
+  rules.js   |     100 |    98.21 |     100 |     100 | 61                
+ peer        |     100 |      100 |     100 |     100 |                   
+  rules.js   |     100 |      100 |     100 |     100 |                   
+ proposals   |     100 |    96.77 |     100 |     100 |                   
+  rules.js   |     100 |    96.77 |     100 |     100 | 44                
+ submissions |     100 |    97.29 |     100 |     100 |                   
+  rules.js   |     100 |    97.29 |     100 |     100 | 7                 
+ teams       |     100 |      100 |     100 |     100 |                   
+  rules.js   |     100 |      100 |     100 |     100 |                   
+-------------|---------|----------|---------|---------|-------------------
